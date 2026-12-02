@@ -266,10 +266,11 @@
       if(wage>=minw) $('flag').innerHTML='<div class="wg-flag ok">✓ 입력 시급이 비교 최저임금('+won(minw)+'원) 이상입니다.</div>';
       else $('flag').innerHTML='<div class="wg-flag no">⚠ 입력 시급이 비교 최저임금('+won(minw)+'원)보다 낮습니다.</div>';
     } else $('flag').innerHTML='';
+    if(days>7||hours>24) $('flag').innerHTML='<div class="wg-flag no">⚠ 주 근무일수는 7일, 하루 근무시간은 24시간을 넘을 수 없습니다. 입력값을 확인하세요.</div>'+$('flag').innerHTML;
     $('note').textContent='※ 세전 기준 추정치입니다. 4대보험·소득세, 연장·야간 가산수당, 수습 감액 등은 반영되지 않습니다. 최저임금은 매년 바뀌므로 비교값을 직접 확인하세요.';
   }
   ['wage','hours','days','minwage'].forEach(function(id){ $(id).addEventListener('input',function(){
-    if(id==='wage'||id==='minwage'){ var c=num(this.value); this.value=this.value.trim()===''?'':Math.round(c).toLocaleString('ko-KR'); }
+    if(id==='wage'||id==='minwage'){ var pos=this.selectionStart, before=this.value.length, c=num(this.value); this.value=this.value.trim()===''?'':Math.round(c).toLocaleString('ko-KR'); try{ this.selectionStart=this.selectionEnd=Math.max(0,pos+(this.value.length-before)); }catch(err){} }
     calc();
   }); });
   // 2027년 최저임금 10,700원(2027.1.1. 적용) — 2027년이 되면 기본값을 새 최저임금으로
