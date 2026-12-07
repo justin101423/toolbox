@@ -66,7 +66,7 @@ toolbox/
 ├── scripts/make-covers.py # 표지(cover.png) 생성 + JSON-LD `image`·og/twitter 이미지 반영(멱등). 대상 = 가이드 전부 + **색인 대상 도구**(indexed.json tools — 도구 표지는 sidebar.js의 카테고리·Lucide 아이콘 사용, og:image:alt도 도구명으로). `python scripts/make-covers.py [슬러그...]` — Playwright(Python) + 설치된 Chrome 필요. 제목·카테고리·아이콘을 바꾸거나 도구를 색인 대상에 올리면 해당 슬러그로 재실행
 ├── <슬러그>/cover.png # 색인 대상 도구의 대표 이미지(1200×630) — SoftwareApplication `image`·og:image·twitter:image가 가리킴. 색인 제외 도구는 공통 og-image.png 유지
 ├── scripts/make-rss.js # rss.xml 생성 — indexed.json의 tools·guides만. title=<title>의 " | 도구상자" 앞, description=meta description, pubDate=JSON-LD dateModified→datePublished→sitemap lastmod. 단독 실행 `node scripts/make-rss.js`(멱등)
-├── scripts/apply-index-policy.js # indexed.json을 실제 페이지(robots 메타)와 sitemap.xml·rss.xml에 반영. indexed.json을 바꾸거나 도구·가이드를 추가한 뒤 `node scripts/apply-index-policy.js` 실행(멱등)
+├── scripts/apply-index-policy.js # indexed.json을 실제 페이지(robots 메타)와 sitemap.xml·rss.xml에 반영. indexed.json을 바꾸거나 도구·가이드를 추가한 뒤 `node scripts/apply-index-policy.js` 실행(멱등). ★sitemap `lastmod`는 페이지 JSON-LD `dateModified`가 있으면 그 날짜를 따름(없으면 기존 값 유지) — 본문을 고치면 dateModified만 갱신하고 스크립트 실행
 ├── scripts/gsc-index-queue.md # 구글 Search Console 수동 색인 요청 대기열(하루 10개 체크리스트, 색인 대상 125 URL만)
 ├── scripts/validate.js # ★ 검증 하네스 — 단일 출처(sidebar.js) 슬러그가 폴더·홈 카드·sitemap에 다 있는지, 사이드바에 없는 고아 폴더, 보호 파일, AdSense(404.html 제외), JSON-LD 유효성, 깨진 내부 링크를 점검. **로컬에서 `node scripts/validate.js`로 직접 실행 가능**(도구 추가 후 권장) / CI에서 자동 실행
 ├── scripts/hardening-check.js # ★ "굳히기" 전용 검증기 — 인자로 받은 슬러그들의 도구 페이지가 골드 스탠다드 기준(설명 sec-label≥5, 본문 FAQ 5개 = JSON-LD FAQPage 5개 **글자단위 일치**, 답변 평문, 깨진 내부 링크 0)을 충족하는지 점검. 사용: `node scripts/hardening-check.js <슬러그> ...`. 도구 굳히기 캠페인(200/200 완료, 2026-06-17)에서 작성·전수 통과
@@ -364,7 +364,7 @@ toolbox/
 
 - **단일 출처**: `scripts/indexed.json`의 `tools`(58)·`guides`(62). 여기 있는 페이지만 색인 대상입니다.
 - **색인 제외 페이지**(도구 165·가이드 162): `<link rel="canonical">` 다음 줄에 `<meta name="robots" content="noindex,follow">` + sitemap 제외. **페이지는 삭제하지 않습니다** — 사이드바·홈 카드·가이드 허브에서 그대로 쓸 수 있고, indexed.json에 슬러그를 넣고 스크립트를 돌리면 언제든 색인 대상으로 되돌릴 수 있습니다.
-- **반영 방법**: `node scripts/apply-index-policy.js` — robots 메타 삽입/제거 + sitemap 재작성. noindex 메타나 sitemap을 손으로 고치지 않습니다. `scripts/validate.js`가 정책과 실제 상태의 일치를 검사합니다.
+- **반영 방법**: `node scripts/apply-index-policy.js` — robots 메타 삽입/제거 + sitemap 재작성. sitemap `lastmod`는 페이지 JSON-LD `dateModified`(본문·계산식을 실제로 고친 날)를 따릅니다(2026-12-07 — 도구는 dateModified를 차례로 추가 중, 현재 `jeonse-conversion`·`wage-calculator`). **월 1회 SEO 심화 점검**(그 달 첫 월요일)은 `.claude/skills/site-audit/SKILL.md` 6절 절차를 따릅니다. noindex 메타나 sitemap을 손으로 고치지 않습니다. `scripts/validate.js`가 정책과 실제 상태의 일치를 검사합니다.
 - **새 도구·가이드를 추가하면 기본은 색인 제외**입니다(스크립트 실행 시 noindex가 붙음). 색인시키려면 본문이 고유하고 충분히 깊은지 확인한 뒤 indexed.json에 추가합니다.
 - **색인 대상 도구에 올리면** `python scripts/make-covers.py <슬러그>`로 표지(`/<슬러그>/cover.png`)도 만든다(SoftwareApplication `image`·og/twitter 이미지 반영).
 - **색인 대상으로 올리는 기준**: 실제로 동작하는 실용 도구이고, 본문에 계산 근거·실제 예시·주의점 같은 그 페이지만의 내용이 있을 것. 운세·테스트류, 저작권·정책 위험이 있는 도구(유튜브 썸네일 다운로드 등), 도구 설명을 되풀이하는 가이드는 올리지 않습니다.

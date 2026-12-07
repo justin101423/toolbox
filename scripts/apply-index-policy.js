@@ -5,7 +5,8 @@
  * 사용: `node scripts/apply-index-policy.js`  (여러 번 실행해도 결과 동일)
  *   ① indexed.json에 없는 도구·가이드 페이지 → canonical 다음 줄에
  *      <meta name="robots" content="noindex,follow"> 삽입 (있는 페이지는 제거)
- *   ② sitemap.xml 을 색인 대상 URL만 남기도록 재작성 (기존 lastmod 유지)
+ *   ② sitemap.xml 을 색인 대상 URL만 남기도록 재작성. lastmod = 그 페이지 JSON-LD의
+ *      dateModified(있으면 — 본문·계산식을 실제로 고친 날을 적는 단일 출처), 없으면 기존 lastmod 유지
  *   ③ rss.xml 재생성 (scripts/make-rss.js — 색인 대상 도구·가이드만)
  * 페이지 자체는 삭제하지 않는다 — 사이드바·홈·가이드 허브에서 그대로 접근 가능.
  */
@@ -52,6 +53,18 @@ const today = new Date().toISOString().slice(0, 10);
 const lastmod = {};
 for (const m of fs.readFileSync(smPath, "utf8").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) lastmod[m[1]] = m[2];
 
+// 페이지 JSON-LD의 dateModified가 있으면 그 날짜를 lastmod로 쓴다(본문을 고칠 때 dateModified만 갱신하면 sitemap이 따라옴)
+function pageFile(u) {
+  const rel = u.slice(SITE.length + 1);
+  return rel === "" ? "index.html" : rel.endsWith("/") ? rel + "index.html" : rel;
+}
+function dateModified(u) {
+  const f = path.join(ROOT, pageFile(u));
+  if (!fs.existsSync(f)) return null;
+  const m = fs.readFileSync(f, "utf8").match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : null;
+}
+
 const urls = [
   `${SITE}/`,
   ...toolSlugs.filter((s) => keepTools.has(s)).map((s) => `${SITE}/${s}/`),
@@ -60,7 +73,7 @@ const urls = [
   `${SITE}/about.html`, `${SITE}/privacy.html`, `${SITE}/terms.html`,
 ];
 const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-  .concat(urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod[u] || today}</lastmod></url>`))
+  .concat(urls.map((u) => `  <url><loc>${u}</loc><lastmod>${dateModified(u) || lastmod[u] || today}</lastmod></url>`))
   .concat(["</urlset>", ""]).join("\n");
 fs.writeFileSync(smPath, xml);
 
