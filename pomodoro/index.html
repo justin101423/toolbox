@@ -30,6 +30,7 @@
   "image": "https://dogubox.shop/pomodoro/cover.png",
   "description": "집중과 휴식을 반복하는 포모도로 기법 타이머. 집중·휴식 시간과 사이클을 설정하고, 단계가 끝나면 알림음으로 알려 줍니다. 설치 없이 브라우저에서 바로 사용하세요.",
   "url": "https://dogubox.shop/pomodoro/",
+  "dateModified": "2026-10-03",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko",
@@ -106,7 +107,8 @@
 <script id="theme-init">/* FOUC 방지 */(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
 <style>
 .pm-phase{text-align:center;font-size:15px;font-weight:700;letter-spacing:.02em;margin-bottom:6px}
-.pm-phase.focus{color:#df4324}.pm-phase.short{color:#2e7d4f}.pm-phase.long{color:#1f57d6}
+.pm-phase.focus{color:var(--accent-2)}.pm-phase.short{color:#2e7d4f}.pm-phase.long{color:#1f57d6}
+[data-theme="dark"] .pm-phase.short{color:#5cb882}[data-theme="dark"] .pm-phase.long{color:#7da2f5}
 .pm-time{font-family:var(--mono);font-weight:800;font-size:clamp(48px,15vw,88px);text-align:center;line-height:1.05;color:var(--ink)}
 .pm-count{text-align:center;font-size:13px;color:var(--ink-3);margin-top:6px}
 .pm-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
@@ -219,6 +221,8 @@
         <div class="rel-grid">
           <a class="rel-card" href="/guide/pomodoro-technique/"><b>포모도로 공부법 가이드</b><span>25분 집중의 원리와 실패 대처법</span></a>
           <a class="rel-card" href="/stopwatch-timer/"><b>스톱워치·타이머</b><span>자유 시간 측정</span></a>
+          <a class="rel-card" href="/dday-calculator/"><b>D-Day · 날짜 계산기</b><span>시험·마감까지 남은 날 세기</span></a>
+          <a class="rel-card" href="/word-counter/"><b>글자수 세기</b><span>한 세션 동안 쓴 분량 확인</span></a>
         </div>
       </section>
     </div>

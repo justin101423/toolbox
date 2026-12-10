@@ -161,7 +161,7 @@ tools:
           <li><b>탭 들여쓰기</b> — YAML은 공백만 허용합니다. 알 수 없는 문법 에러의 단골 원인이 탭입니다.</li>
           <li><b>따옴표 없는 값의 해석</b> — YAML에서 <code>country: no</code>는 문자열 "no"가 아니라 <b>false로 해석</b>될 수 있습니다(노르웨이 국가코드 문제로 유명). <code>3.10</code>이 숫자 3.1로 바뀌는 것도 같은 부류입니다. 헷갈리는 값은 따옴표로 감싸세요.</li>
           <li><b>주석 소실</b> — YAML → JSON 변환에서 # 주석은 사라집니다. 필요한 설명은 변환 전에 따로 보관하세요.</li>
-          <li><b>검증은 변환기로</b> — 변환기에 넣어 보는 것 자체가 문법 검사가 됩니다. 에러 줄 번호를 알려 주니 디버깅에도 유용합니다.</li>
+          <li><b>검증은 변환기로</b> — 변환기에 넣어 보는 것 자체가 문법 검사가 됩니다. 에러 줄 번호를 알려 주니 디버깅에도 유용합니다. JSON 쪽만 점검할 때는 <a class="inlink" href="/json-formatter/">JSON 포매터</a>에 붙여 넣으면 문법 오류를 바로 확인할 수 있습니다.</li>
         </ul>
 
         <div class="tool-cta">
@@ -193,7 +193,7 @@ tools:
         <div class="sec-label">함께 보면 좋은 가이드</div>
         <div class="rel-grid">
           <a class="rel-card" href="/guide/json-basics/"><b>JSON 입문</b><span>중괄호·키·값부터 차근차근</span></a>
-          <a class="rel-card" href="/guide/csv-json-conversion/"><b>CSV·엑셀·JSON</b><span>표 데이터와의 변환</span></a>
+          <a class="rel-card" href="/csv-json/"><b>CSV ↔ JSON 변환</b><span>엑셀 표 데이터를 JSON으로, 다시 CSV로</span></a>
         </div>
       </section>
     </article>

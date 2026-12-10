@@ -636,18 +636,32 @@
     var onGuide = location.pathname.indexOf("/guide") === 0;
     html += '<div class="grp"><a class="navlink' + (onGuide ? " active" : "") + '" href="/guide/">' +
             '<span class="ic">' + iconHtml("book-open") + "</span> 가이드 · 사용법</a></div>";
-    for (var i = 0; i < CATEGORIES.length; i++) {
-      var cat = CATEGORIES[i];
-      html += '<div class="grp" data-cat="' + (cat.key || "") + '"><div class="kick">' + esc(cat.label) + "</div>";
-      for (var j = 0; j < cat.tools.length; j++) {
-        var t = cat.tools[j];
+    // 맥락형: 도구 페이지면 그 도구의 카테고리만 펼치고, 나머지 카테고리는
+    // 홈 섹션(/#cat-<key>)으로 가는 링크 한 줄씩. 도구 페이지가 아니면 카테고리 링크만.
+    var cur = null;
+    for (var i = 0; i < CATEGORIES.length && !cur; i++) {
+      for (var j = 0; j < CATEGORIES[i].tools.length; j++) {
+        if (CATEGORIES[i].tools[j].slug === active) { cur = CATEGORIES[i]; break; }
+      }
+    }
+    if (cur) {
+      html += '<div class="grp" data-cat="' + cur.key + '"><div class="kick">' + esc(cur.label) + "</div>";
+      for (var k = 0; k < cur.tools.length; k++) {
+        var t = cur.tools[k];
         var cls = "navlink" + (t.slug === active ? " active" : "");
         html += '<a class="' + cls + '" href="/' + t.slug + '/">' +
                 '<span class="ic">' + iconHtml(t.icon) + "</span> " + esc(t.name) + "</a>";
       }
       html += "</div>";
     }
-    host.innerHTML = html;
+    html += '<div class="grp"><div class="kick">' + (cur ? "다른 카테고리" : "카테고리") + "</div>";
+    for (var c = 0; c < CATEGORIES.length; c++) {
+      var cat = CATEGORIES[c];
+      if (cat === cur) continue;
+      html += '<a class="navlink catlink" data-cat="' + cat.key + '" href="/#cat-' + cat.key + '">' +
+              '<span class="ic"></span> ' + esc(cat.label) + '<span class="cnt">' + cat.tools.length + "</span></a>";
+    }
+    host.innerHTML = html + "</div>";
   }
 
   // ------------------------------------------------------------------
@@ -679,7 +693,17 @@
     try { renderFavShortcuts(); } catch (e) {}  // 허브 #fav-shortcuts 채우기
     var host = document.getElementById("sidebar");
     if (!host) return;
+    // 모바일 서랍: 홈에서 카테고리 링크를 누르면 같은 페이지 스크롤이라 서랍을 닫아 준다
+    host.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".catlink")) host.classList.remove("open");
+    });
     restoreScroll(host); // DOM·아이콘 생성 직후 동기 복원(페인트 전 → 튐 최소화)
+    // 문맥형 사이드바는 페이지마다 펼친 카테고리가 달라 복원 위치가 어긋날 수 있다 → 현재 도구가 가려졌으면 보이게
+    var act = host.querySelector(".navlink.active");
+    if (act && host.scrollHeight > host.clientHeight) {
+      var a = act.getBoundingClientRect(), h = host.getBoundingClientRect();
+      if (a.top < h.top || a.bottom > h.bottom) host.scrollTop += a.top - h.top - host.clientHeight / 2;
+    }
     var ticking = false;
     host.addEventListener("scroll", function () {
       if (ticking) return;

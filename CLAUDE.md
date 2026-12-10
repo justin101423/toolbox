@@ -364,7 +364,7 @@ toolbox/
 
 - **단일 출처**: `scripts/indexed.json`의 `tools`(58)·`guides`(62). 여기 있는 페이지만 색인 대상입니다.
 - **색인 제외 페이지**(도구 165·가이드 162): `<link rel="canonical">` 다음 줄에 `<meta name="robots" content="noindex,follow">` + sitemap 제외. **페이지는 삭제하지 않습니다** — 사이드바·홈 카드·가이드 허브에서 그대로 쓸 수 있고, indexed.json에 슬러그를 넣고 스크립트를 돌리면 언제든 색인 대상으로 되돌릴 수 있습니다.
-- **반영 방법**: `node scripts/apply-index-policy.js` — robots 메타 삽입/제거 + sitemap 재작성. sitemap `lastmod`는 페이지 JSON-LD `dateModified`(본문·계산식을 실제로 고친 날)를 따릅니다(2026-12-07 — 도구는 dateModified를 차례로 추가 중, 현재 `jeonse-conversion`·`wage-calculator`). **월 1회 SEO 심화 점검**(그 달 첫 월요일)은 `.claude/skills/site-audit/SKILL.md` 6절 절차를 따릅니다. noindex 메타나 sitemap을 손으로 고치지 않습니다. `scripts/validate.js`가 정책과 실제 상태의 일치를 검사합니다.
+- **반영 방법**: `node scripts/apply-index-policy.js` — robots 메타 삽입/제거 + sitemap 재작성. sitemap `lastmod`는 페이지 JSON-LD `dateModified`(본문·계산식을 실제로 고친 날)를 따릅니다(2026-12-10 — 색인 도구 58개 전부 dateModified 보유). **월 1회 SEO 심화 점검**(그 달 첫 월요일)은 `.claude/skills/site-audit/SKILL.md` 6절 절차를 따릅니다. noindex 메타나 sitemap을 손으로 고치지 않습니다. `scripts/validate.js`가 정책과 실제 상태의 일치를 검사합니다.
 - **새 도구·가이드를 추가하면 기본은 색인 제외**입니다(스크립트 실행 시 noindex가 붙음). 색인시키려면 본문이 고유하고 충분히 깊은지 확인한 뒤 indexed.json에 추가합니다.
 - **색인 대상 도구에 올리면** `python scripts/make-covers.py <슬러그>`로 표지(`/<슬러그>/cover.png`)도 만든다(SoftwareApplication `image`·og/twitter 이미지 반영).
 - **색인 대상으로 올리는 기준**: 실제로 동작하는 실용 도구이고, 본문에 계산 근거·실제 예시·주의점 같은 그 페이지만의 내용이 있을 것. 운세·테스트류, 저작권·정책 위험이 있는 도구(유튜브 썸네일 다운로드 등), 도구 설명을 되풀이하는 가이드는 올리지 않습니다.
@@ -390,6 +390,7 @@ toolbox/
   - 2026-12-04(추가 보강): 가이드 `loan-repayment-methods`에 `#prepay` 절 — 1억·5%·10년 원리금균등에서 1,000만 원 중도상환 시점(12·36·60·96회차)별 기간 유지 vs 월 상환액 유지 이자 절감 표(loan-calculator 계산식으로 산출) + 중도상환수수료 비교 안내 + FAQ 4번째 문항(본문·JSON-LD 동시)
   - 2026-12-02(계산 검증): `wage-calculator`(본문 예시 표 2개 16칸·14h vs 15h 차액·209시간 고시액 비교 전부 계산식과 일치, 14.9시간·0시간·10시간×4일·큰 수 경계값 확인 + 시급·최저임금 칸 중간 수정 시 커서가 끝으로 튀던 것 수정, 주 7일·하루 24시간 초과 입력 시 경고)
   - 2026-11-26(추가 보강): 가이드 `severance-pay-guide`에 `#edge` 절 — 재직 364일 vs 365일, 연차수당·상여 포함 시 금액 표(severance-pay 계산식으로 산출) + 퇴사일=마지막 근무 다음 날, 퇴직 시 정산 연차수당은 평균임금 제외 안내
+  - 2026-12-10(전체 검수): 문맥형 사이드바 전환(섹션 5), 색인 도구 58·가이드 62 본문의 noindex행 링크를 색인 페이지로 교체·보강(색인 페이지 링크 3개 미만 41곳 → 0, 대체할 색인 페이지가 없는 링크는 유지), 색인 도구 56개에 `dateModified` 추가(본문·계산식을 실제로 고친 커밋 날짜 — 이제 색인 도구 전부 보유), 가이드 `take-home-pay` 콜아웃 `<div>`가 `</p>`로 닫혀 본문 전체를 감싸던 오류 수정, `pomodoro` 단계 라벨 글자 대비 미달 수정(다크 포함). ★색인 페이지에 관련 카드를 넣을 때는 색인 대상 페이지를 우선할 것.
   - 2026-11-20: 대표 이미지(표지) — 가이드 224편 + 색인 대상 도구 58개에 `cover.png`(1200×630) 생성, Article·SoftwareApplication JSON-LD `image`와 og/twitter 이미지 반영(39910f8, 4b94f5f). 같은 날 JSON-LD `name`을 h1과 일치(4곳, 2eed82f), 모바일 가로 넘침 7곳 수정(07d2cf9).
 
 ## 5. 모든 도구 페이지가 공유하는 공통 구조
