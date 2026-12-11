@@ -7,10 +7,87 @@
     <language>ko</language>
     <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>연차 계산기 — 입사일 기준 연차휴가 일수</title>
+      <link>https://dogubox.shop/annual-leave/</link>
+      <guid isPermaLink="true">https://dogubox.shop/annual-leave/</guid>
+      <description>입사일을 입력하면 근로기준법 기준 발생 연차휴가 일수를 계산하는 무료 연차 계산기. 1년 미만 월 단위 연차, 1년 이상 15일, 근속 가산까지 반영합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>복리 계산기 — 복리 효과·미래 자산 계산</title>
+      <link>https://dogubox.shop/compound-interest/</link>
+      <guid isPermaLink="true">https://dogubox.shop/compound-interest/</guid>
+      <description>초기 원금과 매월 적립금, 이자율, 기간, 복리 주기(연·월·일)를 넣으면 복리로 불어난 미래 금액과 원금·이자를 계산하는 무료 복리 계산기. 복리 효과를 한눈에 확인할 수 있습니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>DSR·DTI 계산기 — 총부채원리금상환비율</title>
+      <link>https://dogubox.shop/dsr-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/dsr-calculator/</guid>
+      <description>연소득과 대출 연간 상환액을 입력하면 DSR(총부채원리금상환비율)과 DTI(총부채상환비율)를 계산하는 무료 도구. 규제 한도와 비교해 대출 여력을 가늠할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>전월세 전환 계산기 — 전세 ↔ 월세 전환율</title>
+      <link>https://dogubox.shop/jeonse-conversion/</link>
+      <guid isPermaLink="true">https://dogubox.shop/jeonse-conversion/</guid>
+      <description>전월세 전환율로 전세 보증금을 월세로, 또는 월세를 전세로 환산하는 무료 계산기. 보증금 일부를 월세로 돌릴 때의 적정 월세도 계산합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>대출 이자 계산기 — 원리금균등·원금균등 월 상환액</title>
+      <link>https://dogubox.shop/loan-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/loan-calculator/</guid>
+      <description>대출 금액·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자, 총상환액을 계산하는 무료 대출 계산기. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>연봉 실수령액 계산기 — 4대보험·세금 공제 후 월급</title>
+      <link>https://dogubox.shop/salary-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/salary-calculator/</guid>
+      <description>연봉이나 월급을 입력하면 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 공제한 월 실수령액을 계산하는 무료 계산기. 비과세액·부양가족 수 반영. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>적금·예금 이자 계산기 — 만기 수령액·세후 이자</title>
+      <link>https://dogubox.shop/savings-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/savings-calculator/</guid>
+      <description>적금(매월 적립)과 예금(목돈 거치)의 만기 수령액과 이자를 계산하는 무료 계산기. 단리·복리, 이자과세(일반 15.4%·세금우대 9.5%·비과세)를 반영해 세후 실수령 이자를 보여 줍니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>퇴직금 계산기 — 평균임금 기준 예상 퇴직금</title>
+      <link>https://dogubox.shop/severance-pay/</link>
+      <guid isPermaLink="true">https://dogubox.shop/severance-pay/</guid>
+      <description>입사일·퇴사일과 평균임금을 입력하면 법정 퇴직금(1일 평균임금 × 30 × 재직일수/365)을 추정하는 무료 퇴직금 계산기. 연간 상여금·연차수당을 평균임금에 반영합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>서명 만들기 — 마우스·터치로 전자서명 그려 투명 PNG 저장</title>
       <link>https://dogubox.shop/signature-maker/</link>
       <guid isPermaLink="true">https://dogubox.shop/signature-maker/</guid>
       <description>마우스나 터치로 서명을 그려 투명 배경 PNG로 저장하는 무료 전자서명 도구. 펜 색·굵기 선택, 이름으로 원형 전자도장 생성 지원. 가입·업로드 없이 모든 처리가 브라우저 안에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>실업급여 계산기 — 구직급여 1일 수급액·총액</title>
+      <link>https://dogubox.shop/unemployment-benefit/</link>
+      <guid isPermaLink="true">https://dogubox.shop/unemployment-benefit/</guid>
+      <description>평균임금과 나이·고용보험 가입기간을 입력하면 구직급여(실업급여) 1일 수급액과 소정급여일수, 예상 총 수급액을 계산하는 무료 도구. 상·하한액을 직접 조정할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>부가가치세(VAT) 계산기 — 공급가·부가세·합계 변환</title>
+      <link>https://dogubox.shop/vat-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/vat-calculator/</guid>
+      <description>공급가액에서 부가세와 합계를, 또는 부가세 포함 금액에서 공급가액과 부가세를 거꾸로 계산하는 무료 부가가치세(VAT) 계산기. 세율 10% 기본, 양방향 변환. 모든 계산은 브라우저에서 이뤄집니다.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>시급·주휴수당 계산기 — 알바비·주급 계산</title>
+      <link>https://dogubox.shop/wage-calculator/</link>
+      <guid isPermaLink="true">https://dogubox.shop/wage-calculator/</guid>
+      <description>시급과 근무시간을 입력하면 주휴수당을 포함한 예상 주급·월급과 주휴 포함 실질 시급을 계산하는 무료 알바비 계산기. 최저임금과 비교할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -28,24 +105,10 @@
       <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>시급·주휴수당 계산기 — 알바비·주급 계산</title>
-      <link>https://dogubox.shop/wage-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/wage-calculator/</guid>
-      <description>시급과 근무시간을 입력하면 주휴수당을 포함한 예상 주급·월급과 주휴 포함 실질 시급을 계산하는 무료 알바비 계산기. 최저임금과 비교할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>퇴직금 계산법과 받는 조건 — 평균임금의 모든 것</title>
       <link>https://dogubox.shop/guide/severance-pay-guide/</link>
       <guid isPermaLink="true">https://dogubox.shop/guide/severance-pay-guide/</guid>
       <description>퇴직금은 '1일 평균임금 × 30 × 재직일수/365'로 계산합니다. 평균임금이 무엇이고 상여·연차수당이 어떻게 반영되는지, 1년 이상·주 15시간 같은 받을 수 있는 조건, DB형과 DC형의 차이, 퇴직소득세까지 정리했습니다.</description>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>전월세 전환 계산기 — 전세 ↔ 월세 전환율</title>
-      <link>https://dogubox.shop/jeonse-conversion/</link>
-      <guid isPermaLink="true">https://dogubox.shop/jeonse-conversion/</guid>
-      <description>전월세 전환율로 전세 보증금을 월세로, 또는 월세를 전세로 환산하는 무료 계산기. 보증금 일부를 월세로 돌릴 때의 적정 월세도 계산합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -63,31 +126,10 @@
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>연봉 실수령액 계산기 — 4대보험·세금 공제 후 월급</title>
-      <link>https://dogubox.shop/salary-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/salary-calculator/</guid>
-      <description>연봉이나 월급을 입력하면 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 공제한 월 실수령액을 계산하는 무료 계산기. 비과세액·부양가족 수 반영. 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>실업급여 계산기 — 구직급여 1일 수급액·총액</title>
-      <link>https://dogubox.shop/unemployment-benefit/</link>
-      <guid isPermaLink="true">https://dogubox.shop/unemployment-benefit/</guid>
-      <description>평균임금과 나이·고용보험 가입기간을 입력하면 구직급여(실업급여) 1일 수급액과 소정급여일수, 예상 총 수급액을 계산하는 무료 도구. 상·하한액을 직접 조정할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>만 나이 계산기 — 생년월일로 만 나이·생일 계산 무료 도구</title>
       <link>https://dogubox.shop/age-calculator/</link>
       <guid isPermaLink="true">https://dogubox.shop/age-calculator/</guid>
       <description>생년월일을 입력하면 오늘 기준 만 나이를 연·월·일까지 정확히 계산합니다. 태어난 지 며칠 됐는지, 다음 생일까지 남은 날도 확인하세요. 기준일을 바꿔 특정 날짜 기준 나이도 계산할 수 있고 브라우저에서만 처리됩니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>연차 계산기 — 입사일 기준 연차휴가 일수</title>
-      <link>https://dogubox.shop/annual-leave/</link>
-      <guid isPermaLink="true">https://dogubox.shop/annual-leave/</guid>
-      <description>입사일을 입력하면 근로기준법 기준 발생 연차휴가 일수를 계산하는 무료 연차 계산기. 1년 미만 월 단위 연차, 1년 이상 15일, 근속 가산까지 반영합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -140,13 +182,6 @@
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>복리 계산기 — 복리 효과·미래 자산 계산</title>
-      <link>https://dogubox.shop/compound-interest/</link>
-      <guid isPermaLink="true">https://dogubox.shop/compound-interest/</guid>
-      <description>초기 원금과 매월 적립금, 이자율, 기간, 복리 주기(연·월·일)를 넣으면 복리로 불어난 미래 금액과 원금·이자를 계산하는 무료 복리 계산기. 복리 효과를 한눈에 확인할 수 있습니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>색상 대비 검사 — WCAG 명도 대비비·접근성 검사 무료 도구</title>
       <link>https://dogubox.shop/contrast-checker/</link>
       <guid isPermaLink="true">https://dogubox.shop/contrast-checker/</guid>
@@ -172,13 +207,6 @@
       <link>https://dogubox.shop/dday-calculator/</link>
       <guid isPermaLink="true">https://dogubox.shop/dday-calculator/</guid>
       <description>특정 날짜까지 남은 D-Day를 계산하거나, 날짜에 일수를 더하고 빼는 무료 온라인 날짜 계산기입니다. 시험·기념일·계약 만료일 등 다양한 날짜 카운트다운에 활용하세요.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>DSR·DTI 계산기 — 총부채원리금상환비율</title>
-      <link>https://dogubox.shop/dsr-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/dsr-calculator/</guid>
-      <description>연소득과 대출 연간 상환액을 입력하면 DSR(총부채원리금상환비율)과 DTI(총부채상환비율)를 계산하는 무료 도구. 규제 한도와 비교해 대출 여력을 가늠할 수 있고 모든 계산은 브라우저에서 이뤄집니다.</description>
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -686,13 +714,6 @@
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>대출 이자 계산기 — 원리금균등·원금균등 월 상환액</title>
-      <link>https://dogubox.shop/loan-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/loan-calculator/</guid>
-      <description>대출 금액·연 이자율·기간을 입력하면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총이자, 총상환액을 계산하는 무료 대출 계산기. 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>음력 ↔ 양력 변환 — 윤달까지 정확한 음양력 날짜 변환 무료</title>
       <link>https://dogubox.shop/lunar-solar-converter/</link>
       <guid isPermaLink="true">https://dogubox.shop/lunar-solar-converter/</guid>
@@ -791,20 +812,6 @@
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>적금·예금 이자 계산기 — 만기 수령액·세후 이자</title>
-      <link>https://dogubox.shop/savings-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/savings-calculator/</guid>
-      <description>적금(매월 적립)과 예금(목돈 거치)의 만기 수령액과 이자를 계산하는 무료 계산기. 단리·복리, 이자과세(일반 15.4%·세금우대 9.5%·비과세)를 반영해 세후 실수령 이자를 보여 줍니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>퇴직금 계산기 — 평균임금 기준 예상 퇴직금</title>
-      <link>https://dogubox.shop/severance-pay/</link>
-      <guid isPermaLink="true">https://dogubox.shop/severance-pay/</guid>
-      <description>입사일·퇴사일과 평균임금을 입력하면 법정 퇴직금(1일 평균임금 × 30 × 재직일수/365)을 추정하는 무료 퇴직금 계산기. 연간 상여금·연차수당을 평균임금에 반영합니다. 모든 계산은 브라우저에서 이뤄집니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>텍스트 비교 (diff) — 두 글·코드의 차이를 색으로 표시</title>
       <link>https://dogubox.shop/text-diff/</link>
       <guid isPermaLink="true">https://dogubox.shop/text-diff/</guid>
@@ -830,13 +837,6 @@
       <link>https://dogubox.shop/unit-converter/</link>
       <guid isPermaLink="true">https://dogubox.shop/unit-converter/</guid>
       <description>길이(m·cm·inch·mile), 무게(kg·lb·oz), 온도(℃·℉·K), 넓이(㎡·평), 부피(L·gallon), 데이터(MB·GB) 등을 실시간으로 변환하세요. 한 값을 입력하면 같은 카테고리의 모든 단위가 즉시 채워집니다. 평수 계산·해외 단위 환산에 유용합니다.</description>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>부가가치세(VAT) 계산기 — 공급가·부가세·합계 변환</title>
-      <link>https://dogubox.shop/vat-calculator/</link>
-      <guid isPermaLink="true">https://dogubox.shop/vat-calculator/</guid>
-      <description>공급가액에서 부가세와 합계를, 또는 부가세 포함 금액에서 공급가액과 부가세를 거꾸로 계산하는 무료 부가가치세(VAT) 계산기. 세율 10% 기본, 양방향 변환. 모든 계산은 브라우저에서 이뤄집니다.</description>
       <pubDate>Sat, 03 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>

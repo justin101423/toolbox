@@ -182,6 +182,7 @@ html.embed .side,
 html.embed footer,
 html.embed .crumb,
 html.embed .lede,
+html.embed .lede-note,
 html.embed .to-top,
 html.embed .content,
 html.embed ins.adsbygoogle { display:none !important; }
@@ -191,6 +192,9 @@ html.embed .main { padding:16px clamp(12px,3vw,20px) 28px !important; max-width:
 html.embed .main .inner { max-width:none !important; margin:0 !important; }
 html.embed h1 { display:none !important; }
 html.embed body::before { display:none; }
+
+/* 계산 근거·추정치 안내 한 줄(.hint 글꼴·색 재사용) — lede 바로 아래에 붙임 */
+.lede + .lede-note { margin:-16px 0 22px; line-height:1.6; }
 
 /* ───────────────────────────────────────────────────────────────────────
    테마 전환 스윕 (View Transitions)
