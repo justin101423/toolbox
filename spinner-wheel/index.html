@@ -265,7 +265,12 @@ function draw(){
   ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
 }
 
-function refresh(){items=parse();if(!spinning){rotation=-Math.PI/2;draw();}}
+function refresh(){
+  items=parse();if(!spinning){rotation=-Math.PI/2;draw();}
+  // 캔버스는 글꼴 조각(unicode-range)을 기다리지 않음 → 받은 뒤 현재 항목으로 다시 그림(회전 중이면 다음 프레임이 그림)
+  const f='bold 28px "Pretendard Variable"', t=items.join('');
+  if(document.fonts && !document.fonts.check(f,t)) document.fonts.load(f,t).then(l=>{if(l.length&&!spinning)draw();},()=>{});
+}
 $('sw-items').addEventListener('input',refresh);
 
 function spin(){

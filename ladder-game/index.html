@@ -316,6 +316,9 @@ function build(){
     rungs.push(row);
   }
   resize();drawBase();renderChips();$('lad-out').textContent='';
+  // 캔버스는 글꼴 조각(unicode-range)을 기다리지 않음 → 받은 뒤 다시 그림(이미 경로를 그렸으면 그대로 둠)
+  const f=ctx.font, t=names.join('')+results.join('');
+  if(document.fonts && !document.fonts.check(f,t)) document.fonts.load(f,t).then(l=>{if(l.length&&!$('lad-out').textContent)drawBase();},()=>{});
   if(!/최대/.test($('lad-note').textContent))note('사다리 완성! 위쪽 참가자를 눌러 경로를 확인하세요.','ok');
   return true;
 }

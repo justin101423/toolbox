@@ -282,7 +282,11 @@ input[type=color].wm-color{width:34px;height:34px;border:1px solid var(--line-2)
     try{
       var doc=await PDFLib.PDFDocument.load(pdfBytes,{ignoreEncryption:true});
       var img, isPng=true;
-      if(wmType==='text'){ img=await doc.embedPng(dataURLtoBytes(makeTextPng())); }
+      if(wmType==='text'){
+        // 캔버스는 글꼴 조각(unicode-range)을 기다리지 않으므로 먼저 받아 둠
+        if(document.fonts) await document.fonts.load('700 10px "Pretendard Variable"',$('wmText').value).catch(function(){});
+        img=await doc.embedPng(dataURLtoBytes(makeTextPng()));
+      }
       else {
         if(!wmImageFile){ $('status').textContent='워터마크로 사용할 이미지를 선택하세요.'; return; }
         var ib=await wmImageFile.arrayBuffer();

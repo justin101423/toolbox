@@ -282,6 +282,9 @@ input[type=color].mm-color{width:30px;height:30px;border:1px solid var(--line-2)
     ctx.font='800 '+fontPx+'px Impact, "Pretendard Variable", "Pretendard", system-ui, sans-serif';
     drawBlock(($('topText').value||'').trim(),'top',fontPx);
     drawBlock(($('bottomText').value||'').trim(),'bottom',fontPx);
+    // 캔버스는 글꼴 조각(unicode-range)을 기다리지 않음 → 받은 뒤 현재 입력으로 다시 그림
+    var f=ctx.font, t=$('topText').value+$('bottomText').value;
+    if(document.fonts && !document.fonts.check(f,t)) document.fonts.load(f,t).then(function(l){ if(l.length) draw(); },function(){});
   }
 
   ['topText','bottomText'].forEach(function(id){ $(id).addEventListener('input',draw); });

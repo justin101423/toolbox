@@ -375,6 +375,9 @@ function render(){
         ctx.textAlign='left';ctx.textBaseline='top';
         ctx.fillText(text,x,y);
       }
+      // 캔버스는 글꼴 조각(unicode-range)을 기다리지 않음 → 받은 뒤 현재 입력으로 다시 그림
+      const f=ctx.font;
+      if(document.fonts && !document.fonts.check(f,text)) document.fonts.load(f,text).then(l=>{if(l.length)render();},()=>{});
     }
   }else if(logoImg){
     const lw=Math.round(W*(parseInt($('wm-logosize').value,10)/100));
