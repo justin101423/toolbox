@@ -10,7 +10,7 @@ description: 도구상자 가이드 글 신규 작성 — 글 작성부터 허�
 ## 작성 규칙 (요약 — 상세는 CLAUDE.md 4-1)
 
 - 경로: `/guide/<슬러그>/index.html`, 슬러그는 영문 케밥케이스.
-- **템플릿**: 최근 가이드(예: `guide/legal-ages/index.html`)를 Read해서 골격을 그대로 따른다 — head(고유 title·description·canonical·og/twitter), JSON-LD 3종(Article + FAQPage + BreadcrumbList), AdSense 스크립트, tool-page.css + guide.css + theme.css, topbar/사이드바 빈 컨테이너, `<article class="inner">` 안에 h1 1개 + `.article-meta`(가이드 · 약 N분 · 오늘 날짜) + `.toc` + 본문(h2 섹션 3~4개, 표/콜아웃 적극 활용) + `.tool-cta`(관련 도구, `data-icon`은 sidebar.js ICONS의 Lucide 이름) + FAQ 3개 + "함께 보면 좋은 가이드" rel-grid 2장.
+- **템플릿**: 최근 가이드(예: `guide/legal-ages/index.html`)를 Read해서 골격을 그대로 따른다 — head(고유 title·description·canonical·og/twitter), JSON-LD 3종(Article + FAQPage + BreadcrumbList), AdSense 스크립트, tool-page.css + guide.css + theme.css, topbar/사이드바 빈 컨테이너, `<article class="inner">` 안에 h1 1개 + `.article-meta`(`<a href="/about.html#author">도구상자 지기</a>` · 가이드 · 약 N분 · `<time datetime="YYYY-MM-DD">` 오늘 날짜 — 나중에 본문을 고쳐 dateModified가 달라지면 `<span class="mod">수정 <time …></span>` 추가) + `.toc` + 본문(h2 섹션 3~4개, 표/콜아웃 적극 활용) + `.tool-cta`(관련 도구, `data-icon`은 sidebar.js ICONS의 Lucide 이름) + FAQ 3개 + "함께 보면 좋은 가이드" rel-grid 2장.
 - **★ FAQPage JSON-LD의 질문·답변은 본문 `.qa`와 글자 단위로 동일**해야 한다(이스케이프된 태그 포함). datePublished/dateModified는 오늘 날짜.
 - 푸터에는 가이드/소개/자주 묻는 질문/개인정보처리방침/**이용약관** 링크 포함 (최근 가이드 푸터 그대로).
 - 본문 끝에 `<script src="/sidebar.js">`, `<script src="/theme.js">`, `<script src="/analytics.js" defer>` 순서.
