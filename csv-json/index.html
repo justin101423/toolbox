@@ -162,7 +162,7 @@ textarea.code{font-family:var(--mono);font-size:13px;line-height:1.6;min-height:
 
         <div class="field-row">
           <div class="field">
-            <label>구분자</label>
+            <label for="cj-delim">구분자</label>
             <select id="cj-delim">
               <option value=",">쉼표 ( , )</option>
               <option value="\t">탭 ( Tab )</option>
@@ -176,7 +176,7 @@ textarea.code{font-family:var(--mono);font-size:13px;line-height:1.6;min-height:
         </div>
 
         <div class="field">
-          <label id="cj-in-label">입력 (CSV)</label>
+          <label for="cj-in" id="cj-in-label">입력 (CSV)</label>
           <textarea id="cj-in" class="code" placeholder="name,age,city&#10;홍길동,30,서울&#10;김영희,25,부산"></textarea>
         </div>
 
@@ -188,7 +188,7 @@ textarea.code{font-family:var(--mono);font-size:13px;line-height:1.6;min-height:
         </div>
 
         <div class="field" style="margin-top:16px">
-          <label id="cj-out-label">결과 (JSON)</label>
+          <label for="cj-out" id="cj-out-label">결과 (JSON)</label>
           <textarea id="cj-out" class="code" readonly style="background:var(--paper)"></textarea>
         </div>
         <div class="note" id="cj-note"></div>

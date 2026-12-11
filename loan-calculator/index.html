@@ -154,19 +154,19 @@
           <button type="button" data-m="bullet">만기일시</button>
         </div>
         <div class="lc-field">
-          <label>대출 금액</label>
+          <label for="amt">대출 금액</label>
           <div class="lc-amt"><input type="text" inputmode="numeric" id="amt" value="100,000,000"><span class="won">원</span></div>
         </div>
         <div class="lc-row">
           <div class="lc-field" style="margin-bottom:0">
-            <label>연 이자율 (%)</label>
+            <label for="rate">연 이자율 (%)</label>
             <input type="text" inputmode="decimal" id="rate" value="4.5">
           </div>
           <div class="lc-field" style="margin-bottom:0">
-            <label>대출 기간</label>
+            <label for="term">대출 기간</label>
             <div class="lc-termrow">
               <input type="number" id="term" value="30" min="1" step="1">
-              <select id="termUnit"><option value="year">년</option><option value="month">개월</option></select>
+              <select aria-label="대출 기간 단위" id="termUnit"><option value="year">년</option><option value="month">개월</option></select>
             </div>
           </div>
         </div>

@@ -139,13 +139,13 @@
       <p class="lede">cron(크론) 표현식을 한국어로 풀어 설명하고 다음 실행 시각을 계산합니다. 분·시·일·월·요일 5개 필드를 직접 채워 만들 수도 있습니다.</p>
 
       <div class="box">
-        <input type="text" class="cr-expr" id="expr" spellcheck="false" value="*/5 * * * *">
+        <input aria-label="cron 표현식" type="text" class="cr-expr" id="expr" spellcheck="false" value="*/5 * * * *">
         <div class="cr-fields">
-          <div class="f"><label>분 (0-59)</label><input id="f0" value="*/5"></div>
-          <div class="f"><label>시 (0-23)</label><input id="f1" value="*"></div>
-          <div class="f"><label>일 (1-31)</label><input id="f2" value="*"></div>
-          <div class="f"><label>월 (1-12)</label><input id="f3" value="*"></div>
-          <div class="f"><label>요일 (0-6)</label><input id="f4" value="*"></div>
+          <div class="f"><label for="f0">분 (0-59)</label><input id="f0" value="*/5"></div>
+          <div class="f"><label for="f1">시 (0-23)</label><input id="f1" value="*"></div>
+          <div class="f"><label for="f2">일 (1-31)</label><input id="f2" value="*"></div>
+          <div class="f"><label for="f3">월 (1-12)</label><input id="f3" value="*"></div>
+          <div class="f"><label for="f4">요일 (0-6)</label><input id="f4" value="*"></div>
         </div>
         <div class="cr-presets" id="presets">
           <button type="button" data-c="* * * * *">매 분</button>

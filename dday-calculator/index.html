@@ -186,8 +186,8 @@ footer .spacer{flex:1}footer a{color:var(--ink-2);border-bottom:1px solid var(--
       <div class="box">
         <div class="kick" style="margin-bottom:14px">D-Day 계산</div>
         <div class="row2">
-          <div><label>기준 날짜</label><input type="date" id="dd-from"></div>
-          <div><label>목표 날짜</label><input type="date" id="dd-to"></div>
+          <div><label for="dd-from">기준 날짜</label><input type="date" id="dd-from"></div>
+          <div><label for="dd-to">목표 날짜</label><input type="date" id="dd-to"></div>
         </div>
         <div class="btn-row"><button class="btn accent" id="dd-calc">계산하기</button></div>
         <div id="dd-result" style="margin-top:18px;display:none">
@@ -199,8 +199,8 @@ footer .spacer{flex:1}footer a{color:var(--ink-2);border-bottom:1px solid var(--
       <div class="box">
         <div class="kick" style="margin-bottom:14px">날짜 더하기 / 빼기</div>
         <div class="row2">
-          <div><label>시작 날짜</label><input type="date" id="da-from"></div>
-          <div><label>일수 (음수=빼기)</label><input type="number" id="da-days" value="30"></div>
+          <div><label for="da-from">시작 날짜</label><input type="date" id="da-from"></div>
+          <div><label for="da-days">일수 (음수=빼기)</label><input type="number" id="da-days" value="30"></div>
         </div>
         <div class="btn-row"><button class="btn accent" id="da-calc">계산하기</button></div>
         <div id="da-result" style="margin-top:18px;display:none">

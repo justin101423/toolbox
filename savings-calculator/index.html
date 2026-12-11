@@ -156,19 +156,19 @@
           <button type="button" data-m="deposit">예금(목돈 거치)</button>
         </div>
         <div class="sv-field">
-          <label id="amtLabel">월 납입액</label>
+          <label for="amt" id="amtLabel">월 납입액</label>
           <div class="sv-amt"><input type="text" inputmode="numeric" id="amt" value="500,000"><span class="won">원</span></div>
         </div>
         <div class="sv-row">
           <div class="sv-field" style="margin-bottom:0">
-            <label>가입 기간</label>
+            <label for="term">가입 기간</label>
             <div class="sv-termrow">
               <input type="number" id="term" value="2" min="1" step="1">
-              <select id="termUnit"><option value="year">년</option><option value="month">개월</option></select>
+              <select aria-label="가입 기간 단위" id="termUnit"><option value="year">년</option><option value="month">개월</option></select>
             </div>
           </div>
           <div class="sv-field" style="margin-bottom:0">
-            <label>연 이자율 (%)</label>
+            <label for="rate">연 이자율 (%)</label>
             <input type="text" inputmode="decimal" id="rate" value="4">
           </div>
         </div>

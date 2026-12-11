@@ -186,7 +186,7 @@ footer .spacer{flex:1}footer a{color:var(--ink-2);border-bottom:1px solid var(--
       <p class="lede">여러 개의 PDF 파일을 순서대로 하나로 합칩니다. 위아래 순서가 그대로 적용돼요.</p>
       <div class="box">
         <div class="drop" id="pm-drop"><div class="big">📄</div><b>PDF 파일들을 끌어다 놓거나 클릭</b><small>여러 개 선택 가능</small></div>
-        <input type="file" id="pm-file" accept="application/pdf" multiple hidden>
+        <input aria-label="합칠 PDF 파일 선택" type="file" id="pm-file" accept="application/pdf" multiple hidden>
         <div class="filelist" id="pm-list"></div>
         <div class="btn-row" style="margin-top:14px">
           <button class="btn accent" id="pm-go" disabled>합쳐서 다운로드</button>

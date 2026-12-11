@@ -276,7 +276,7 @@ function buildRows(){
   Object.keys(CATS[cur]).forEach(u=>{
     const row=document.createElement('div');row.className='u-row';
     const lab=document.createElement('label');lab.textContent=u;
-    const inp=document.createElement('input');inp.type='number';inp.dataset.u=u;inp.placeholder='0';
+    const inp=document.createElement('input');inp.type='number';inp.dataset.u=u;inp.placeholder='0';inp.setAttribute('aria-label',u);
     row.appendChild(lab);row.appendChild(inp);wrap.appendChild(row);
   });
 }

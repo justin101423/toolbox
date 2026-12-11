@@ -142,7 +142,7 @@
           <div style="font-size:15px;font-weight:600;color:var(--ink-2)">이미지를 끌어다 놓거나 클릭해서 선택</div>
           <div style="font-size:13px;margin-top:6px">JPG · PNG · WebP 등 · 한 장씩</div>
         </div>
-        <input type="file" id="file" accept="image/*" hidden>
+        <input aria-label="글자를 추출할 이미지 선택" type="file" id="file" accept="image/*" hidden>
 
         <div class="ocr-preview" id="preview"><img id="prevImg" alt="선택한 이미지 미리보기"></div>
 
@@ -161,7 +161,7 @@
         <div class="ocr-bar" id="bar"><i id="barFill"></i></div>
         <div class="ocr-status" id="status"></div>
 
-        <textarea class="ocr-out" id="out" placeholder="인식된 글자가 여기에 표시됩니다." spellcheck="false"></textarea>
+        <textarea aria-label="인식된 글자" class="ocr-out" id="out" placeholder="인식된 글자가 여기에 표시됩니다." spellcheck="false"></textarea>
         <div class="btn-row" id="outBtns" style="display:none">
           <button type="button" class="btn" id="copyBtn">텍스트 복사</button>
           <button type="button" class="btn ghost" id="clearBtn">지우기</button>

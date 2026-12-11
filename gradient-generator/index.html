@@ -169,7 +169,7 @@
         </div>
 
         <div class="field" id="gg-angle-field">
-          <label>방향 (각도)</label>
+          <label for="gg-angle">방향 (각도)</label>
           <div class="range-row"><input type="range" id="gg-angle" min="0" max="360" value="90"><output id="gg-angle-v">90°</output></div>
         </div>
 
@@ -294,6 +294,7 @@ function renderStops(){
     const pos=document.createElement('input');pos.type='number';pos.min=0;pos.max=100;pos.value=s.p;pos.oninput=e=>{stops[i].p=Math.max(0,Math.min(100,+e.target.value||0));render();};
     const unit=document.createElement('span');unit.textContent='%';unit.style.color='var(--ink-3)';unit.style.fontSize='13px';
     const rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='삭제';rm.onclick=()=>{if(stops.length<=2){note('정지점은 최소 2개 필요합니다.','err');return;}stops.splice(i,1);renderStops();render();};
+    col.setAttribute('aria-label','정지점 '+(i+1)+' 색');pos.setAttribute('aria-label','정지점 '+(i+1)+' 위치 (%)');
     row.append(col,pos,unit,rm);wrap.appendChild(row);
   });
 }

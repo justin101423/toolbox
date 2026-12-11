@@ -147,10 +147,10 @@
           <button type="button" data-m="total">합계(부가세 포함) 기준</button>
         </div>
         <div class="vt-field">
-          <label id="amtLabel">공급가액 (부가세 전)</label>
+          <label for="amt" id="amtLabel">공급가액 (부가세 전)</label>
           <div class="vt-amt"><input type="text" inputmode="numeric" id="amt" value="1,000,000"><span class="won">원</span></div>
         </div>
-        <div class="vt-rate">부가세율 <input type="text" inputmode="decimal" id="rate" value="10"> %</div>
+        <div class="vt-rate">부가세율 <input aria-label="부가세율 (%)" type="text" inputmode="decimal" id="rate" value="10"> %</div>
 
         <div class="vt-grid" id="grid"></div>
         <div class="vt-note">※ 한국 일반 부가가치세율은 10%입니다. 면세는 0원, 영세율은 0%가 적용됩니다. 값 칸을 누르면 숫자만 복사됩니다.</div>

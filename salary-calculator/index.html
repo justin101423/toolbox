@@ -156,24 +156,24 @@
           <button type="button" data-mode="month">월급 기준</button>
         </div>
         <div class="sc-field">
-          <label id="amtLabel">연봉 (세전, 비과세 포함)</label>
+          <label for="amt" id="amtLabel">연봉 (세전, 비과세 포함)</label>
           <div class="sc-amt"><input type="text" inputmode="numeric" id="amt" value="40,000,000"><span class="won">원</span></div>
         </div>
         <div class="sc-row">
           <div class="sc-field" style="margin-bottom:0">
-            <label>월 비과세액</label>
+            <label for="nontax">월 비과세액</label>
             <input type="text" inputmode="numeric" id="nontax" value="200,000">
             <div class="sc-hint">식대 등, 월 기준</div>
           </div>
           <div class="sc-field" style="margin-bottom:0">
-            <label>부양가족 수(본인 포함)</label>
+            <label for="family">부양가족 수(본인 포함)</label>
             <input type="number" id="family" value="1" min="1" max="20" step="1">
             <div class="sc-hint">소득세 공제대상 가족</div>
           </div>
         </div>
 
         <div class="sc-field" style="margin-top:14px;margin-bottom:0">
-          <label>그중 8세 이상 20세 이하 자녀 수</label>
+          <label for="kids">그중 8세 이상 20세 이하 자녀 수</label>
           <input type="number" id="kids" value="0" min="0" max="10" step="1" style="text-align:right">
           <div class="sc-hint">간이세액표의 자녀 공제 대상 (없으면 0)</div>
         </div>

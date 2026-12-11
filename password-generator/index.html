@@ -186,7 +186,7 @@ footer .spacer{flex:1}footer a{color:var(--ink-2);border-bottom:1px solid var(--
       <h1>비밀번호 생성</h1>
       <p class="lede">추측하기 어려운 무작위 비밀번호를 만듭니다.</p>
       <div class="box">
-        <div class="field"><label>길이 <span id="pw-lv" style="font-family:var(--mono);color:var(--ink-3)">16</span></label>
+        <div class="field"><label for="pw-len">길이 <span id="pw-lv" style="font-family:var(--mono);color:var(--ink-3)">16</span></label>
           <input type="range" id="pw-len" min="6" max="48" value="16">
         </div>
         <div class="toggle-grid" style="margin-bottom:18px">
@@ -195,7 +195,7 @@ footer .spacer{flex:1}footer a{color:var(--ink-2);border-bottom:1px solid var(--
           <label class="chk"><input type="checkbox" id="pw-num" checked> 숫자 0-9</label>
           <label class="chk"><input type="checkbox" id="pw-sym" checked> 기호 !@#$</label>
         </div>
-        <div class="field"><input type="text" id="pw-out" readonly class="mono-out" style="font-size:17px;text-align:center"></div>
+        <div class="field"><input aria-label="생성된 비밀번호" type="text" id="pw-out" readonly class="mono-out" style="font-size:17px;text-align:center"></div>
         <div class="btn-row">
           <button class="btn accent" id="pw-go">새로 생성</button>
           <button class="btn ghost" id="pw-copy">복사</button>
