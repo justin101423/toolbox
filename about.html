@@ -28,6 +28,7 @@
   "name": "도구상자 소개",
   "description": "도구상자는 222가지 무료 온라인 도구와 224편의 활용 가이드를 제공하는 사이트입니다. 모든 처리가 브라우저 안에서 이뤄져 파일이 서버로 전송되지 않습니다.",
   "url": "https://dogubox.shop/about.html",
+  "dateModified": "2026-12-12",
   "inLanguage": "ko",
   "isPartOf": { "@type": "WebSite", "name": "도구상자", "url": "https://dogubox.shop/" },
   "mainEntity": {
@@ -170,6 +171,15 @@
 
 <link rel="stylesheet" href="/tool-page.css">
 <link rel="stylesheet" href="/theme.css">
+<style>
+/* 검증·수정 기록(#log) — 날짜 + 한 줄 */
+.log-list{list-style:none;padding:0;margin:14px 0 4px}
+.log-list li{display:grid;grid-template-columns:6.5em 1fr;gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.log-list li:last-child{border-bottom:none}
+.log-list time{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px}
+.log-list a{color:var(--accent)}
+@media (max-width:560px){.log-list li{grid-template-columns:1fr}}
+</style>
 <script id="theme-init">(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
 
 <div class="topbar">
@@ -192,6 +202,7 @@
       <a class="crumb" href="/">← 모든 도구</a>
       <h1>도구상자 소개</h1>
       <p class="lede">일상과 업무에서 자주 쓰는 작은 도구들을 한곳에 — 회원가입 없이, 설치 없이, 파일 전송 없이.</p>
+      <p class="hint" style="margin-top:-6px">최종 수정 <time datetime="2026-12-12">2026.12.12</time></p>
 
       <section class="content" id="about">
         <div class="sec-label">도구상자는</div>
@@ -209,10 +220,32 @@
           <li><b>파일은 기기 안에서만</b> — 이미지·PDF·텍스트를 서버로 보내지 않고 브라우저 안에서 처리합니다.</li>
           <li><b>가입도 설치도 없이</b> — 접속하면 누구나 즉시, 무료로 사용할 수 있습니다.</li>
           <li><b>속임수 없는 화면</b> — 가짜 다운로드 버튼, 강제 대기 시간, 결과물 워터마크 같은 장치를 두지 않습니다.</li>
-          <li><b>꾸준한 손질</b> — 새 도구와 활용 가이드를 계속 추가하고, 제보받은 오류는 빠르게 고칩니다.</li>
+          <li><b>꾸준한 손질</b> — 이미 있는 도구의 계산과 동작을 다시 검증해 고치고, 제보받은 오류는 빠르게 고칩니다(<a href="#log" style="color:var(--accent)">검증하고 고친 기록</a>).</li>
         </ul>
         <p>도구에서 다룬 계산을 실제 사례로 풀어 쓰는 블로그도 함께 운영합니다. <a href="https://everything10142.tistory.com/" style="color:var(--accent)" rel="noopener">생활 계산 노트</a>에서는 연말정산·세액공제·적금 만기 수령액처럼 헷갈리는 생활 속 계산을 숫자 예시와 함께 정리하고, 계산이 필요한 대목에서는 도구상자의 계산기로 직접 확인해 볼 수 있게 연결해 둡니다.</p>
         <p>도구나 가이드에서 이상한 점을 발견하셨거나 함께 만들고 싶은 도구가 있다면 언제든 <a href="#contact" style="color:var(--accent)">아래 이메일</a>로 알려 주세요. 혼자 만드는 사이트라 모든 의견을 직접 읽고 반영합니다.</p>
+      </section>
+
+      <section class="content" id="log">
+        <div class="sec-label">검증하고 고친 기록</div>
+        <p>계산 도구는 숫자가 하나라도 틀리면 쓸모가 없습니다. 그래서 세금·이자처럼 정해진 기준이 있는 계산은 공식 표와 계산식에 결과를 직접 맞춰 보고, 이미지·PDF 도구는 실제 파일을 브라우저에서 도구에 넣어 결과를 확인합니다. 그 과정에서 찾은 오류는 고친 날짜와 함께 여기에 남깁니다. 아래는 그중 주요 기록입니다.</p>
+        <ul class="log-list">
+          <li><time datetime="2026-12-02">2026.12.02</time><span><a href="/wage-calculator/">시급·주휴수당 계산기</a> — 본문 예시 표의 16칸을 계산식으로 다시 계산해 모두 맞는지 확인했고, 시급 칸 중간을 고치면 커서가 끝으로 튀던 문제를 고쳤습니다.</span></li>
+          <li><time datetime="2026-11-25">2026.11.25</time><span><a href="/loan-calculator/">대출 이자 계산기</a> — 3억 원·연 4%·30년 예시를 세 가지 상환 방식으로 다시 계산하고, 금리 0%·1원·50억 원·50년 같은 극단값도 넣어 본문 숫자와 일치하는지 확인했습니다.</span></li>
+          <li><time datetime="2026-11-23">2026.11.23</time><span>2027년 기준 반영 — <a href="/salary-calculator/">연봉 실수령액 계산기</a>에 2026/2027 연도 선택을 넣고, <a href="/wage-calculator/">시급 계산기</a>에 2027년 최저임금 10,700원, <a href="/unemployment-benefit/">실업급여 계산기</a>에 2027년 하한액 68,480원을 반영했습니다(4대보험·건강보험·국민연금 계산기도 함께 갱신).</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/salary-calculator/">연봉 실수령액 계산기</a> — 소득세를 근사식 대신 정부의 근로소득 간이세액표 방식으로 계산하도록 바꾸고, 표의 646개 구간 × 가족 1~11명, 7,106칸 전부와 결과를 대조했습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/lunar-solar-converter/">음력 ↔ 양력 변환</a> — 쓰던 라이브러리가 중국 음력 기준이라 1900~2050년 중 1,978일(3.6%)이 한국 음력과 달랐던 것(예: 2027년 설날을 2월 6일로 계산)을 찾아 한국 음력 데이터로 교체했습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/qr-code/">QR코드 생성</a> — 한글 뒤에 영문·숫자가 오면 내용이 깨지거나 생성에 실패하던 라이브러리 결함 때문에 QR 생성 라이브러리를 교체했습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/savings-calculator/">적금·예금 이자 계산기</a> — 적금 월복리 계산이 단리보다 이자가 적게 나오던 오류를, 매달 초에 납입하는 기준으로 바로잡았습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/age-calculator/">만 나이 계산기</a> — 1954~1961년 출생은 당시 표준시 차이 때문에 살아온 총 일수가 하루 적게 나오던 오류를 고쳤습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/severance-pay/">퇴직금 계산기</a> — 퇴사일이 29~31일이면 3개월 전 날짜가 다음 달로 넘어가 계산 기간의 일수가 줄던 오류를 말일 기준으로 보정했습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/dday-calculator/">D-Day 계산기</a> — 기본값 '오늘'이 세계 표준시(UTC) 기준이라 오전 9시 전에는 어제 날짜로 잡히던 오류를 고쳤습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/calculator/">계산기</a> — -2^2가 -4가 아니라 4로 나오던 음수 부호 우선순위 오류를 고쳤습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/csv-json/">CSV ↔ JSON 변환</a> — JSON을 CSV로 바꿀 때 첫 번째 항목에 없는 키가 결과에서 빠지던 오류를 고쳤습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/image-compressor/">이미지 압축·리사이즈</a> — 여러 장을 한 번에 넣어도 첫 파일만 처리되던 오류와, 투명 PNG가 검은 배경으로 저장되던 문제(이제 흰 배경)를 고쳤습니다.</span></li>
+          <li><time datetime="2026-10-03">2026.10.03</time><span><a href="/gif-maker/">GIF 만들기</a> — 프레임이 고른 순서가 아니라 불러오기가 끝난 순서로 들어가던 오류를 고쳤습니다.</span></li>
+        </ul>
+        <p>사용하시다가 결과가 이상하거나 기준이 바뀐 것을 발견하시면 <a href="#contact" style="color:var(--accent)">문의</a>로 알려 주세요. 확인해서 고치고 이 기록에 남기겠습니다.</p>
       </section>
 
       <section class="content" id="howto">

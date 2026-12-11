@@ -38,7 +38,7 @@
 toolbox/
 ├── index.html          # 허브 페이지: ★색인 대상 도구(indexed.json tools 58개)만 카테고리별 카드 + 전체 도구(/all/) 바로가기 + 활용 가이드 카드 (소개·FAQ·문의는 about.html로 분리). 홈 검색어가 있으면 "전체 도구에서 찾기"(/all/?q=) 링크·Enter 이동
 ├── all/index.html      # ★ 전체 도구 페이지 — hidden이 아닌 모든 도구 카드(222)를 9개 카테고리 그리드(`id="cat-<key>"`)로 + 검색(`?q=` 지원). noindex,follow·sitemap 제외·AdSense 없음(탐색 전용, 규칙 2 예외). 사이드바 카테고리 링크의 목적지
-├── about.html          # 사이트 소개 페이지: 소개·이용 방법·FAQ(#faq)·문의(#contact) — FAQPage JSON-LD 포함
+├── about.html          # 사이트 소개 페이지: 소개·만든 사람(#maker)·검증하고 고친 기록(#log — 날짜별 검증·수정 기록, 색인 도구로만 링크)·이용 방법·FAQ(#faq)·문의(#contact) — FAQPage JSON-LD 포함, AboutPage `dateModified`
 ├── 404.html            # 404 페이지 (GitHub Pages 자동 사용) — noindex, ★AdSense 스크립트 없음(오류 페이지 광고 금지 정책 — all/index.html과 함께 두 예외)
 ├── privacy.html        # 개인정보처리방침 (수정 주의)
 ├── terms.html          # 이용약관 (privacy와 동일 디자인, 전 페이지 푸터에서 링크)
@@ -371,6 +371,7 @@ toolbox/
 - **색인 대상 도구에 올리면** `python scripts/make-covers.py <슬러그>`로 표지(`/<슬러그>/cover.png`)도 만든다(SoftwareApplication `image`·og/twitter 이미지 반영).
 - **색인 대상으로 올리는 기준**: 실제로 동작하는 실용 도구이고, 본문에 계산 근거·실제 예시·주의점 같은 그 페이지만의 내용이 있을 것. 운세·테스트류, 저작권·정책 위험이 있는 도구(유튜브 썸네일 다운로드 등), 도구 설명을 되풀이하는 가이드는 올리지 않습니다.
 - **본문 보강("숫자로 보는 예시") 진행 현황**: 색인 대상 도구 페이지의 `활용 팁` 앞에 `<div class="sec-label">숫자로 보는 예시 — …</div>` 섹션을 넣습니다. 표는 `theme.css`의 `.ex-wrap > table.ex-table`(글자 위주 표는 `.ex-left`, 줄바꿈 허용 칸은 `td.wrap`, 여러 줄 입력·출력 예시는 `<code class="ex-code">`). ★이 스타일은 tool-page.css가 아니라 theme.css에 있음 — tool-page.css를 참조하지 않는 구형 인라인 페이지에도 적용되어야 해서(2026-10-03 이동). **표의 숫자는 반드시 그 페이지 계산식으로 직접 계산한 값**만 쓰고(어림값·기억에 의존한 수치 금지), 법·제도 수치는 출처를 확인한 것만 씁니다. 하루에 몰아서 넣지 말고 몇 페이지씩 나눠 진행합니다(대량 생성 인상 방지). 페이지를 보강하면 sitemap의 해당 `lastmod`도 갱신합니다.
+  - ★**공개 기록 규칙(2026-12-12)**: 색인 대상 도구의 계산·동작 오류를 고치면, 같은 커밋에서 `about.html` `#log`(검증하고 고친 기록) 목록 맨 위에 날짜(`<time datetime>`)·도구 링크·고친 내용 한 줄을 추가하고 about.html AboutPage `dateModified`·"최종 수정" 표시도 갱신한다. 이 문서·git 기록으로 확인되는 사실만 쓴다.
   - 완료(2026-10-03): `loan-calculator`, `savings-calculator`(적금 월복리 계산을 매달 초 납입 기준으로 수정 — 이전엔 단리보다 이자가 적게 나오는 오류), `compound-interest`
   - 완료(2026-10-03, 2차): `vat-calculator`, `pyeong-converter`, `jeonse-conversion`, `dsr-calculator`
   - 완료(2026-10-03, 3차): `age-calculator`(총 일수를 내림→반올림으로 수정 — 1954~1961년 출생은 당시 표준시 차이로 하루 적게 나오던 오류), `bmi-calculator`(구간 판정을 화면에 보이는 소수 첫째 자리 값 기준으로 통일 — 23.0인데 '정상'으로 뜨던 불일치), `unit-converter`(1e-6 미만 값이 0으로 표시되던 것을 유효숫자 표기로 수정), `severance-pay`(퇴사일이 29~31일일 때 3개월 전 날짜가 다음 달로 넘어가 일수가 줄던 오류 — 말일로 보정)
