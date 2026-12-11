@@ -17,7 +17,7 @@ grep -rhoE 'href="/[a-z0-9-]+(/[a-z0-9-]+)?/"' --include='*.html' . | sed 's/hre
 ## 2. 카운트 일치
 
 - 가이드: `ls -d guide/*/ | wc -l` = `guide/index.html`의 `class="guide-item"` 수 = sitemap의 `/guide/` URL 수(허브 제외) = README의 가이드 항목 수 = CLAUDE.md "현재 글(N)".
-- 도구: 루트 도구 폴더 수 = sidebar.js `{ slug:` 수 = 홈 도구 카드 수(guide-cards 제외) = CLAUDE.md 4번 총 개수.
+- 도구: 루트 도구 폴더 수(`all/` 제외) = sidebar.js `{ slug:` 수 = CLAUDE.md 4번 총 개수. `all/index.html` 카드 수 = sidebar.js 슬러그 중 `hidden: true` 아닌 수. 홈 도구 카드 수(guide-cards 제외) = `scripts/indexed.json` tools 수(validate.js가 슬러그 단위로 검사).
 
 ## 3. 가이드 JSON-LD 전수 (node)
 
@@ -51,7 +51,7 @@ console.log('checked',checked,'guides, issues:',bad);
 
 ## 4. 공통 요소
 
-- AdSense 누락 페이지: `grep -rL 'ca-pub-6448118773813567' --include='index.html' .` → 0이어야 함 (404.html은 의도적 제외 — 별도 파일).
+- AdSense 누락 페이지: `grep -rL 'ca-pub-6448118773813567' --include='index.html' .` → 0이어야 함 (404.html·`all/index.html`은 의도적 제외 — 오류·탐색 전용 페이지라 광고 금지).
 - analytics.js·theme.js·sidebar.js 로드 누락: `grep -rL '/analytics.js' --include='*.html' .` (google 인증 파일·terms 등 예외 확인).
 - sitemap 중복: `grep -o '<loc>[^<]*' sitemap.xml | sort | uniq -d`.
 

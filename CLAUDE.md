@@ -14,7 +14,7 @@
 ## 2. 핵심 원칙 / 절대 규칙
 
 1. **클라이언트 사이드 전용**: 모든 기능은 서버 없이 브라우저 JavaScript로만 구현합니다. 백엔드·DB가 필요한 기능(예: URL 단축, 서버 저장형 공유, 회원 기능, 서버 측 파일 변환 등)은 추가하지 않습니다. 사용자가 업로드/입력한 파일·텍스트는 서버로 전송하지 않고 브라우저 안에서만 처리합니다(개인정보 보호 + 정적 호스팅 제약).
-2. **AdSense 스크립트 보존**: 모든 페이지 `<head>`의 Google AdSense 스크립트(`client=ca-pub-6448118773813567`)는 절대 제거하지 않습니다. (유일한 예외: `404.html` — 오류 페이지 광고 게재는 AdSense 정책 위반이라 의도적으로 스크립트를 넣지 않음.)
+2. **AdSense 스크립트 보존**: 모든 페이지 `<head>`의 Google AdSense 스크립트(`client=ca-pub-6448118773813567`)는 절대 제거하지 않습니다. (예외 두 곳: `404.html` — 오류 페이지 광고 게재는 AdSense 정책 위반이라 의도적으로 스크립트를 넣지 않음. `all/index.html`(전체 도구) — 게시자 콘텐츠 없는 탐색용 링크 목록이라 같은 이유로 넣지 않음.)
 3. **민감 파일 보호**: `CNAME`, `ads.txt`, `robots.txt`, `privacy.html`은 함부로 수정/삭제하지 않습니다(각각 도메인·광고·크롤링·정책에 직결). 변경이 꼭 필요하면 이유를 명확히 하고 사용자에게 확인합니다.
 4. **자동 커밋·푸시**: 작업을 마치면 Claude Code가 직접 `git add` → `commit` → `push`(브랜치 `main`)까지 수행합니다. 단, push 직전 보호 파일/스크립트 자가 점검을 반드시 거치며, 이상이 감지되면 push를 중단하고 보고합니다. 자세한 절차는 아래 **「자동 커밋·푸시 규칙」** 섹션을 따릅니다.
 
@@ -36,9 +36,10 @@
 
 ```
 toolbox/
-├── index.html          # 허브 페이지: 도구 카드 그리드 + 활용 가이드 카드 (소개·FAQ·문의는 about.html로 분리)
+├── index.html          # 허브 페이지: ★색인 대상 도구(indexed.json tools 58개)만 카테고리별 카드 + 전체 도구(/all/) 바로가기 + 활용 가이드 카드 (소개·FAQ·문의는 about.html로 분리). 홈 검색어가 있으면 "전체 도구에서 찾기"(/all/?q=) 링크·Enter 이동
+├── all/index.html      # ★ 전체 도구 페이지 — hidden이 아닌 모든 도구 카드(222)를 9개 카테고리 그리드(`id="cat-<key>"`)로 + 검색(`?q=` 지원). noindex,follow·sitemap 제외·AdSense 없음(탐색 전용, 규칙 2 예외). 사이드바 카테고리 링크의 목적지
 ├── about.html          # 사이트 소개 페이지: 소개·이용 방법·FAQ(#faq)·문의(#contact) — FAQPage JSON-LD 포함
-├── 404.html            # 404 페이지 (GitHub Pages 자동 사용) — noindex, ★유일하게 AdSense 스크립트 없음(오류 페이지 광고 금지 정책)
+├── 404.html            # 404 페이지 (GitHub Pages 자동 사용) — noindex, ★AdSense 스크립트 없음(오류 페이지 광고 금지 정책 — all/index.html과 함께 두 예외)
 ├── privacy.html        # 개인정보처리방침 (수정 주의)
 ├── terms.html          # 이용약관 (privacy와 동일 디자인, 전 페이지 푸터에서 링크)
 ├── ads.txt             # AdSense 게시자 인증 (수정 주의)
@@ -47,6 +48,7 @@ toolbox/
 ├── rss.xml             # RSS 2.0 피드(네이버 서치어드바이저 제출용) — ★색인 대상 도구·가이드만(120개), 최신순. 손으로 고치지 말고 scripts/make-rss.js가 생성(apply-index-policy.js 실행 시 자동 재생성). 홈 head에 `<link rel="alternate" type="application/rss+xml">`
 ├── CNAME               # 커스텀 도메인 dogubox.shop (수정 주의)
 ├── tool-page.css       # 공통 스타일시트 (최신 도구 페이지가 참조)
+├── tool-search.js      # 도구 카드 검색(ALIASES 보조 검색어 포함)·카테고리 개수 배지·도구 수(#tool-count·#ha-tools·#all-count = DGB_TOOLS.toolCount) — index.html과 all/index.html이 공유, sidebar.js 다음에 로드
 ├── guide.css           # 가이드(블로그) 전용 스타일 (tool-page.css 위에 얹어 사용 — 아티클 프로즈·표·도구 CTA·허브 그리드)
 ├── guide/index.html    # ★ 가이드 허브(블로그 글 목록) — SEO/AdSense용 읽을거리 콘텐츠
 ├── guide/<슬러그>/index.html # 각 가이드 글 = 독립 페이지(독립 URL)
@@ -68,7 +70,7 @@ toolbox/
 ├── scripts/make-rss.js # rss.xml 생성 — indexed.json의 tools·guides만. title=<title>의 " | 도구상자" 앞, description=meta description, pubDate=JSON-LD dateModified→datePublished→sitemap lastmod. 단독 실행 `node scripts/make-rss.js`(멱등)
 ├── scripts/apply-index-policy.js # indexed.json을 실제 페이지(robots 메타)와 sitemap.xml·rss.xml에 반영. indexed.json을 바꾸거나 도구·가이드를 추가한 뒤 `node scripts/apply-index-policy.js` 실행(멱등). ★sitemap `lastmod`는 페이지 JSON-LD `dateModified`가 있으면 그 날짜를 따름(없으면 기존 값 유지) — 본문을 고치면 dateModified만 갱신하고 스크립트 실행
 ├── scripts/gsc-index-queue.md # 구글 Search Console 수동 색인 요청 대기열(하루 10개 체크리스트, 색인 대상 125 URL만)
-├── scripts/validate.js # ★ 검증 하네스 — 단일 출처(sidebar.js) 슬러그가 폴더·홈 카드·sitemap에 다 있는지, 사이드바에 없는 고아 폴더, 보호 파일, AdSense(404.html 제외), JSON-LD 유효성, 깨진 내부 링크를 점검. **로컬에서 `node scripts/validate.js`로 직접 실행 가능**(도구 추가 후 권장) / CI에서 자동 실행
+├── scripts/validate.js # ★ 검증 하네스 — 단일 출처(sidebar.js) 슬러그가 폴더·/all/ 카드(hidden 제외)에 다 있는지, 홈 카드 = indexed.json tools, 사이드바에 없는 고아 폴더(all/ 제외), 보호 파일, AdSense(404.html·all/index.html 제외), /all/ noindex, JSON-LD 유효성, 깨진 내부 링크를 점검. **로컬에서 `node scripts/validate.js`로 직접 실행 가능**(도구 추가 후 권장) / CI에서 자동 실행
 ├── scripts/hardening-check.js # ★ "굳히기" 전용 검증기 — 인자로 받은 슬러그들의 도구 페이지가 골드 스탠다드 기준(설명 sec-label≥5, 본문 FAQ 5개 = JSON-LD FAQPage 5개 **글자단위 일치**, 답변 평문, 깨진 내부 링크 0)을 충족하는지 점검. 사용: `node scripts/hardening-check.js <슬러그> ...`. 도구 굳히기 캠페인(200/200 완료, 2026-06-17)에서 작성·전수 통과
 ├── .github/workflows/validate.yml # ★ GitHub Actions(Stage 1·경고용) — main push/PR마다 JS 신택스(node --check)·sitemap XML 유효성·scripts/validate.js 실행. Pages는 브랜치를 그대로 서빙하므로 검증 실패해도 배포는 막지 않고 커밋에 빨간 X로 알림(go-live 게이팅은 Stage 2에서 Pages를 Actions 배포로 전환 시)
 └── <슬러그>/index.html  # 각 도구 = 독립 페이지(독립 URL, SEO 목적)
@@ -81,10 +83,10 @@ toolbox/
 
 > **총 223개** (실제 도구 폴더 수와 일치해야 함). 도구를 추가/삭제/이름변경하면 이 표를 반드시 갱신하세요.
 
-> **★ 정렬(순서) 규칙 — 새 도구는 아무 데나 끝에 붙이지 말고 아래 순서에 맞는 위치에 넣습니다.** 이 순서는 `sidebar.js`의 CATEGORIES, 허브 `index.html` 카드, 이 표(섹션 4), `README.md`가 **모두 동일**해야 합니다.
+> **★ 정렬(순서) 규칙 — 새 도구는 아무 데나 끝에 붙이지 말고 아래 순서에 맞는 위치에 넣습니다.** 이 순서는 `sidebar.js`의 CATEGORIES, 전체 도구 `all/index.html` 카드(홈 `index.html`은 색인 도구만 같은 상대 순서로), 이 표(섹션 4), `README.md`가 **모두 동일**해야 합니다.
 > - **카테고리 순서(일상 → 전문 → 재미)**: 이미지·PDF → 텍스트·생성 → 생활·편의 → 금융 → 직장인·생산성 → 색상·디자인 → 개발자 도구 → 재미·운세 → 악기.
 > - **카테고리 안 도구 순서**: 비슷한 기능끼리 묶고(예: 이미지편집 → 이미지변환·유틸 → PDF, 텍스트편집 → 변환 → 생성기, 계산 → 변환 → 날짜·시간 → 추첨·재미 등), 더 자주 쓰는 핵심 도구를 그 그룹 앞쪽에 둡니다.
-> - 새 도구를 추가할 때는 같은 카테고리의 알맞은 그룹 위치에 끼워 넣고, 위 4곳(sidebar·허브·이 표·README)의 순서를 동일하게 맞춥니다.
+> - 새 도구를 추가할 때는 같은 카테고리의 알맞은 그룹 위치에 끼워 넣고, 위 4곳(sidebar·/all/·이 표·README)의 순서를 동일하게 맞춥니다.
 
 ### 이미지 · PDF (37)
 | 슬러그 | 이름 |
@@ -109,7 +111,7 @@ toolbox/
 | id-photo | 증명사진 규격 맞추기 |
 | remove-exif | EXIF·위치정보 제거 |
 | image-info | 이미지 정보 보기 |
-| youtube-thumbnail | 유튜브 썸네일 다운로드 |
+| youtube-thumbnail | 유튜브 썸네일 다운로드 (★`hidden: true` — 페이지는 유지, 사이드바·/all/·작업대·도구 수에서 제외) |
 | heic-to-jpg | HEIC → JPG 변환 |
 | svg-to-png | SVG → PNG 변환 |
 | image-base64 | 이미지 ↔ Base64 |
@@ -363,7 +365,7 @@ toolbox/
 > **배경**: 애드센스가 "가치가 별로 없는 콘텐츠"로 3회 거절. 447개 페이지가 3주 만에 같은 틀로 만들어져 대량 생성 콘텐츠로 보이는 것이 원인이라, **검색·심사에 내보이는 페이지를 강한 것만으로 줄이고 그 페이지를 깊게 만드는** 방향으로 전환했습니다.
 
 - **단일 출처**: `scripts/indexed.json`의 `tools`(58)·`guides`(62). 여기 있는 페이지만 색인 대상입니다.
-- **색인 제외 페이지**(도구 165·가이드 162): `<link rel="canonical">` 다음 줄에 `<meta name="robots" content="noindex,follow">` + sitemap 제외. **페이지는 삭제하지 않습니다** — 사이드바·홈 카드·가이드 허브에서 그대로 쓸 수 있고, indexed.json에 슬러그를 넣고 스크립트를 돌리면 언제든 색인 대상으로 되돌릴 수 있습니다.
+- **색인 제외 페이지**(도구 165·가이드 162): `<link rel="canonical">` 다음 줄에 `<meta name="robots" content="noindex,follow">` + sitemap 제외. **페이지는 삭제하지 않습니다** — 사이드바·전체 도구(/all/)·가이드 허브에서 그대로 쓸 수 있고, indexed.json에 슬러그를 넣고 스크립트를 돌리면 언제든 색인 대상으로 되돌릴 수 있습니다.
 - **반영 방법**: `node scripts/apply-index-policy.js` — robots 메타 삽입/제거 + sitemap 재작성. sitemap `lastmod`는 페이지 JSON-LD `dateModified`(본문·계산식을 실제로 고친 날)를 따릅니다(2026-12-10 — 색인 도구 58개 전부 dateModified 보유). **월 1회 SEO 심화 점검**(그 달 첫 월요일)은 `.claude/skills/site-audit/SKILL.md` 6절 절차를 따릅니다. noindex 메타나 sitemap을 손으로 고치지 않습니다. `scripts/validate.js`가 정책과 실제 상태의 일치를 검사합니다.
 - **새 도구·가이드를 추가하면 기본은 색인 제외**입니다(스크립트 실행 시 noindex가 붙음). 색인시키려면 본문이 고유하고 충분히 깊은지 확인한 뒤 indexed.json에 추가합니다.
 - **색인 대상 도구에 올리면** `python scripts/make-covers.py <슬러그>`로 표지(`/<슬러그>/cover.png`)도 만든다(SoftwareApplication `image`·og/twitter 이미지 반영).
@@ -384,6 +386,7 @@ toolbox/
   - **색인 대상 도구 58개 전부 보강 완료(2026-10-03).**
   - **색인 대상 가이드 62편 전부 보강 완료(2026-10-03).** 가이드는 형식이 도구와 다릅니다 — FAQ(`<div class="sec-label">자주 묻는 질문</div>`) 바로 앞에 `<h2 id="numbers">소제목</h2>` + 도입 문단 + 일반 `<table>`(guide.css가 스타일) + 해설 문단을 넣고, `.toc` 목록 끝에 `#numbers` 항목을 추가하며, Article JSON-LD의 `dateModified`와 sitemap `lastmod`를 갱신합니다(`csv-excel-encoding`만 기존에 `id="numbers"` 절이 있어 `id="measured"` 사용). 숫자는 짝이 되는 도구 페이지의 계산식·실제 동작으로 구한 값만 씁니다. 가이드 본문에서 `<pre>`·`<blockquote>`는 스타일이 없으므로 쓰지 말고 `code.ex-code`·`.callout`을 씁니다.
   - 이후 과제는 색인·트래픽 추이 확인.
+  - 2026-12-11(홈 재구성): 홈 카드를 223개 → **색인 대상 도구 58개**로 줄이고(색인 도구가 없는 재미·운세는 홈 섹션 없음) 나머지는 새 **전체 도구 페이지 `/all/`**(noindex·AdSense 없음)로 이동. 이유: 애드센스 3회 "가치 없는 콘텐츠" 거절 — 홈이 noindex 도구 165개(운세·테스트 22개 포함)를 나열해 툴팜 인상. 사이드바 카테고리 링크는 `/all/#cat-<key>`로. `youtube-thumbnail`은 `hidden: true`로 목록에서 내림(페이지 유지). 표시되는 도구 수는 hidden 제외(222). 삭제한 페이지 없음.
   - 2026-11-24(추가 보강): 가이드 `what-is-vat`(사업자 납부세액 = 매출세액 − 매입세액 절·단계별 표·불공제·신고 시기 + FAQ 4번째 문항, 본문·JSON-LD 동시), `compound-effect`(일찍 시작 vs 늦게 시작 적립 비교표 — compound-interest 계산식으로 산출)
   - 2026-11-25(계산 검증): `loan-calculator`(3억·4%·30년 세 방식·금리·기간 표 전부, 0%·1원·50억·50년 경계값 — 본문 숫자와 일치, 원금균등 총이자 공식=월별 합산 확인), `jeonse-conversion`(본문 예시 ①~④ 일치 확인 + 월세→전세에서 전환율 0일 때 결과는 보증금만인데 설명 줄에 월세×12가 '월세 환산'으로 뜨던 불일치 수정, 남길 보증금이 더 클 때 안내 문구, 금액 칸 중간 수정 시 커서가 끝으로 튀던 것 수정)
   - 2026-12-03(추가 보강): 가이드 `savings-interest`에 `#rate-table` 절 — 적금 금리 3~10%별 세전·세후 이자·같은 이자를 주는 예금 금리 표, 단리 적금 공식 n(n+1)/2·평균 예치 (n+1)/2개월 기간별 표(savings-calculator 계산식으로 산출) + FAQ 4번째 문항(본문·JSON-LD 동시)
@@ -412,7 +415,7 @@ toolbox/
 
 ### 상단바 / 사이드바 / 푸터
 - **상단바(.topbar)**: 브랜드 로고(`.brand`, `href="/"`), 다크모드 토글 버튼(`#darkModeToggle`), 모바일 메뉴 버튼
-- **좌측 사이드바(.side)**: 카테고리(`이미지·PDF / 텍스트·생성 / 생활·편의 / 금융 / 직장인·생산성 / 색상·디자인 / 개발자 도구 / 재미·운세 / 악기`)를 **문맥형**으로 표시(2026-12-10 전환 — 이전엔 전 페이지가 도구 223개를 모두 나열해 페이지 링크의 95%가 사이드바였고 그중 165개가 noindex행이었음). 도구 페이지(`/<슬러그>/`)에서는 ① 즐겨찾기 ② "가이드 · 사용법" ③ **현재 도구가 속한 카테고리만 펼친 도구 목록**(현재 도구 active, 복원된 스크롤에 가려지면 보이는 위치로 이동) ④ "다른 카테고리" 그룹 — 나머지 카테고리당 링크 한 줄(`a.navlink.catlink[data-cat]`, 색 사각형 + 도구 수)로 홈의 `/#cat-<key>`로 이동. 도구가 아닌 페이지(홈·가이드·소개 등)에서는 "카테고리" 9개 링크만. 홈의 9개 카테고리 제목에는 `CATEGORIES`의 `key`와 같은 `id="cat-<key>"`가 있어야 함(**새 카테고리 추가 시 함께 추가**). 스타일은 `theme.css`의 `.side .catlink`. 전체 목록은 홈 카드·검색·작업대 피커(`window.DGB_TOOLS`, 변경 없음)로 접근. **★ 사이드바는 더 이상 각 페이지에 하드코딩하지 않습니다.** 모든 페이지는 빈 컨테이너 `<aside class="side" id="sidebar">`(JS 비활성 대비 `<noscript>` "모든 도구" 폴백 포함)만 두고, 공통 스크립트 **`/sidebar.js`** 가 자신의 도구 목록 데이터 배열로부터 사이드바 HTML을 생성해 채웁니다. **전체 도구 목록의 단일 출처(source of truth)는 `sidebar.js`의 `CATEGORIES` 배열**입니다. **현재 페이지의 active 처리**는 `sidebar.js`가 경로(슬러그)로 자동 판별하므로 페이지마다 따로 표시하지 않습니다(`/sidebar.js`와 `<script src="/sidebar.js">`는 각 페이지에 포함).
+- **좌측 사이드바(.side)**: 카테고리(`이미지·PDF / 텍스트·생성 / 생활·편의 / 금융 / 직장인·생산성 / 색상·디자인 / 개발자 도구 / 재미·운세 / 악기`)를 **문맥형**으로 표시(2026-12-10 전환 — 이전엔 전 페이지가 도구 223개를 모두 나열해 페이지 링크의 95%가 사이드바였고 그중 165개가 noindex행이었음). 도구 페이지(`/<슬러그>/`)에서는 ① 즐겨찾기 ② "가이드 · 사용법" ③ **현재 도구가 속한 카테고리만 펼친 도구 목록**(현재 도구 active, 복원된 스크롤에 가려지면 보이는 위치로 이동) ④ "다른 카테고리" 그룹 — 나머지 카테고리당 링크 한 줄(`a.navlink.catlink[data-cat]`, 색 사각형 + 도구 수)로 전체 도구 페이지의 `/all/#cat-<key>`로 이동. 도구가 아닌 페이지(홈·가이드·소개 등)에서는 "카테고리" 9개 링크만. 전체 도구 페이지(`all/index.html`)의 9개 카테고리 제목에는 `CATEGORIES`의 `key`와 같은 `id="cat-<key>"`가 있어야 함(**새 카테고리 추가 시 함께 추가**). 스타일은 `theme.css`의 `.side .catlink`. 전체 목록은 `/all/` 카드·검색·작업대 피커(`window.DGB_TOOLS`)로 접근. `CATEGORIES` 항목에 `hidden: true`를 주면 페이지는 남기고 사이드바·`/all/`·작업대·도구 수에서 뺌(`window.DGB_TOOLS.categories`는 hidden 제외본). **★ 사이드바는 더 이상 각 페이지에 하드코딩하지 않습니다.** 모든 페이지는 빈 컨테이너 `<aside class="side" id="sidebar">`(JS 비활성 대비 `<noscript>` "모든 도구" 폴백 포함)만 두고, 공통 스크립트 **`/sidebar.js`** 가 자신의 도구 목록 데이터 배열로부터 사이드바 HTML을 생성해 채웁니다. **전체 도구 목록의 단일 출처(source of truth)는 `sidebar.js`의 `CATEGORIES` 배열**입니다. **현재 페이지의 active 처리**는 `sidebar.js`가 경로(슬러그)로 자동 판별하므로 페이지마다 따로 표시하지 않습니다(`/sidebar.js`와 `<script src="/sidebar.js">`는 각 페이지에 포함).
 - 본문 상단 `← 모든 도구` 링크(`.crumb`)는 `/` 로 연결
 - **푸터**: `/guide/`(가이드) · `/about.html`(소개) · `/about.html#faq`(자주 묻는 질문) · `/about.html#contact`(문의) · `/privacy.html`(개인정보처리방침) · `/terms.html`(이용약관)
 
@@ -451,7 +454,7 @@ toolbox/
    - **★ 표준 문서 구조(SEO)**: 파일 맨 첫 줄 `<!DOCTYPE html>`, 그다음 `<html lang="ko">`로 시작해 맨 끝을 `</html>`로 닫습니다. `<head>`에 `<link rel="canonical" href="https://dogubox.shop/<슬러그>/">`를 넣고, 페이지 **대표 제목은 `<h1>` 한 개**만 둡니다(콘텐츠 섹션 라벨은 `<div class="sec-label">` 유지 — h1/h2로 만들지 않음). h1 스타일은 `tool-page.css`의 `h1,h2{…}` 규칙이 담당합니다. (명시적 `<head>`·`<body>` 태그는 필수가 아닙니다 — meta·title·link를 `<html>` 바로 아래에 두면 브라우저가 자동으로 `<head>`/`<body>`를 보정하므로 기능·SEO 영향이 없습니다. 기존 페이지의 태그 생략 패턴도 정상으로 간주하며 별도 수정 대상이 아닙니다.)
 2. **외부 라이브러리** — 그 도구에 꼭 필요한 라이브러리만 `<head>`에 추가.
 3. **★ 사이드바 = `sidebar.js` 데이터에 한 줄 추가** — `sidebar.js`의 `CATEGORIES`에서 알맞은 카테고리의 `tools` 배열에 `{ slug, name, icon }` 한 줄만 추가하면 **전 페이지 사이드바와 active 처리가 자동 반영**됩니다. (더 이상 개별 페이지 사이드바를 수정하지 않습니다.) **아이콘은 Lucide 인라인 SVG로 통일**되어 있습니다 — `icon` 값은 `sidebar.js`의 `ICONS` 매핑에 있는 Lucide 아이콘 이름(예: `"crop"`)을 쓰고, 새 아이콘이 필요하면 `ICONS`에 해당 Lucide SVG의 inner path를 추가합니다(`stroke="currentColor"`라 다크모드 자동 대응, 외부 CDN·SRI 불필요).
-4. **허브 카드 추가** — `index.html`의 해당 카테고리 카드 그리드(`.grid`)에 새 카드 추가. 아이콘은 이모지 대신 `<div class="ic" data-icon="<Lucide이름>">`로 두면 `sidebar.js`가 같은 `ICONS` 매핑으로 채웁니다(사이드바와 허브가 단일 아이콘 세트 공유).
+4. **카드 추가** — `all/index.html`(전체 도구)의 해당 카테고리 카드 그리드(`.grid`)에 새 카드 추가. 홈 `index.html`에는 그 도구가 `scripts/indexed.json` tools에 있을 때만 같은 카테고리 그리드에 카드를 넣습니다(색인 도구 ⇔ 홈 카드 — validate.js가 검사). 아이콘은 이모지 대신 `<div class="ic" data-icon="<Lucide이름>">`로 두면 `sidebar.js`가 같은 `ICONS` 매핑으로 채웁니다(사이드바와 허브가 단일 아이콘 세트 공유).
 5. **색인 정책 반영** — `node scripts/apply-index-policy.js` 실행. 새 도구는 기본 색인 제외(noindex)이며, 색인시킬 도구만 `scripts/indexed.json`에 추가한 뒤 실행합니다(sitemap은 스크립트가 재작성 — 섹션 4-2).
 6. **콘텐츠 섹션** — 사용법(3~5단계) / 활용 팁(2~3개, 도구별 고유) / FAQ(3개). 한국어, 도구별 고유 내용, 합계 약 250~400단어. 고유 `<title>`·`<meta description>`.
 7. **★ JSON-LD 구조화 데이터(SEO)** — `<head>`에 `<script type="application/ld+json">` 블록으로 **SoftwareApplication + FAQPage + BreadcrumbList**(홈 > 도구명) 3개를 추가합니다(화면 표시 없음, 검색 리치 스니펫용). 모든 값은 그 페이지의 **실제 내용과 일치**해야 합니다 — `name`=h1 도구명, `description`=meta description, `url`=canonical, `applicationCategory`=카테고리에 맞는 값(이미지·PDF→`MultimediaApplication`, 텍스트/생활·편의→`UtilityApplication`, 색상·디자인→`DesignApplication`, 금융→`FinanceApplication`, 직장인·생산성→`BusinessApplication`, 개발자→`DeveloperApplication`), `operatingSystem`="Web", `inLanguage`="ko", `offers`(price 0, KRW), `provider`(도구상자, https://dogubox.shop/). **FAQPage의 질문·답변은 페이지 본문 FAQ와 글자 단위로 동일**해야 합니다(페이지에 없는 FAQ를 넣으면 구글 정책 위반 — 단 본문 질문 앞의 `Q. ` 같은 시각적 라벨 접두사는 제외하고 질문 텍스트 자체만 일치하면 됨). 허브(`index.html`)는 `WebSite`(검색이 클라이언트 필터라 `SearchAction`은 넣지 않음)만 둡니다. 구글 Rich Results Test로 검증. ※ **구글은 2026-05-07부터 FAQ 리치 결과(검색 결과의 펼침 질문)를 표시하지 않음** — FAQPage는 여전히 유효한 Schema.org 타입이고 구글이 내용 이해에 쓰므로 유지하되, 리치 결과 노출 효과는 없음. 본문과의 일치 규칙은 그대로 지킴(마크업은 보이는 내용과 일치해야 한다는 정책). Rich Results Test가 FAQ를 감지하지 못해도 오류가 아님.
@@ -459,7 +462,7 @@ toolbox/
 9. **★ 문서 갱신** — 이 CLAUDE.md의 도구 목록(4번 섹션)에 새 도구를 추가하고, `README.md`의 도구 목록도 갱신.
 10. **커밋·푸시** — 작업 완료 후 「자동 커밋·푸시 규칙」에 따라 Claude Code가 직접 `add`→`commit`→`push`(`main`). push 직전 보호 파일/AdSense 스크립트 자가 점검, 이상 시 중단·보고.
 
-> 검증 팁: `sidebar.js`가 그리는 사이드바 링크 수 == 실제 도구 폴더 수 == 허브 카드 수 == `sitemap.xml`의 도구 URL 수 가 모두 일치하는지 확인합니다. (사이드바는 `sidebar.js` 한 곳에서 그리므로 페이지별 누락은 발생하지 않지만, 데이터·카드·sitemap 간 불일치는 확인 대상입니다.)
+> 검증 팁: `node scripts/validate.js` — `sidebar.js` 슬러그 수 == 실제 도구 폴더 수, hidden 아닌 슬러그 == `/all/` 카드, 홈 카드 == `indexed.json` tools == `sitemap.xml`의 도구 URL 이 모두 일치하는지 확인합니다. (사이드바는 `sidebar.js` 한 곳에서 그리므로 페이지별 누락은 발생하지 않지만, 데이터·카드·sitemap 간 불일치는 확인 대상입니다.)
 
 ## 7. 이 문서(CLAUDE.md)를 최신으로 유지하는 규칙
 
@@ -494,4 +497,4 @@ toolbox/
 - **홈 "인기 도구" 피처링 행 — 완료(2026-06-14).** 히어로 아래(첫 카테고리 위) `<section class="featured" id="featured">`에 가로형 카드 6개(`.feat-card`, data-cat로 카테고리 색조·호버 시 칩 채움). ★`.grid .card`가 아니라 `.feat-card`이므로 **도구 개수 카운트·검색 카드 집합에 포함되지 않음**(중복 도구를 피처링해도 총계 안 늘어남). 검색 중에는 홈 스크립트가 `#featured`를 숨김. 피처링 도구를 바꾸려면 이 섹션의 6개 `<a>`만 교체.
 - **소개글·홈 통계 개수 동기화 — 완료(2026-06-14).** about.html 본문(도구 수·카테고리 수·가이드 수)과 홈 히어로 통계(`#ha-tools`·`#ha-guides`)를 `window.DGB_TOOLS`(toolCount·catCount는 CATEGORIES 자동 산출, guideCount는 sidebar.js의 GUIDE_COUNT 상수)에서 채워 드리프트 방지. SEO 메타/og/JSON-LD의 정적 숫자도 현재값으로 갱신(2026-07-02 기준 223 도구/224 가이드/9 카테고리 — 도구·가이드가 늘면 about.html의 meta description·og·JSON-LD·본문 폴백 숫자도 함께 갱신할 것).
 - **v2 촉각 폴리시 — 작업대 작업 이후 전 페이지 결 통일(frontend-design 플러그인 기념, 2026-06-14).** 홈 카드·rel-card·tool-cta에 이미 쓰이던 "인쇄물(리소그래프)" 시그니처(오프셋 그림자+리프트+액센트)를 공통 컴포넌트에도 일관 적용. **적용 완료**: `tool-page.css` 폴리시 — `.sec-label` 앞 액센트 사각 불릿, `.btn` 호버 리프트+오프셋 그림자(`.active`는 눌림), `.steps-list` 번호 원 오프셋 그림자, `.qa`(FAQ) 호버 리프트+그림자, `.crumb` 화살표 방향 nudge; `theme.css` 글로벌 — 사이드바 `.navlink` 좌측 액센트 탭(hover=액센트/active=`--paper`, 전 페이지 적용). 모두 가산적·토큰 기반(다크 자동 대응), reduced-motion 가드 안. 라이트/다크 헤드리스 렌더 검증 완료. (작업대 디자인은 이 패스에서 제외 — 이미 별도 다듬음.)
-- **카테고리별 아이콘 색조 차별화 — 완료(2026-06-14).** 9개 카테고리에 "밤의 종이" 팔레트와 어울리는 고유 색조를 부여(사이드바 아이콘 + 홈 카드 아이콘; 홈 카드는 아이콘 칩 없이 아이콘을 제목 왼쪽에 두고(2026-11-22 impeccable layout 적용: 칩 위·제목 아래 구조 → 좌우 배치), 호버 시 아이콘·제목이 카테고리 색으로 바뀜). 구조: ① `sidebar.js`의 각 `CATEGORIES` 항목에 `key`(image/text/life/finance/work/color/dev/**fun**/inst) → `render()`가 사이드바 `.grp`에 `data-cat` 부여, ② `index.html`의 홈 9개 `.grid`에 같은 `data-cat`, ③ `theme.css`가 `--cat-<key>` 색 변수(라이트 + 다크 한 톤 밝게)를 정의하고 `[data-cat=<key>]{--cat:…}`로 매핑한 뒤 `.side .grp[data-cat] .navlink .ic`·`.grid[data-cat] .card .ic`가 `var(--cat)` 참조. **카테고리 색조 적용 범위**(2026-06-14 확장): 사이드바·홈 카드 외에 **홈 인기 도구 행(`.feat-card[data-cat]`)·가이드 허브 카드(`.guide-grid[data-cat]` → `.gi-cat`)·작업대 도구 선택 창(`.wb-pop-grp[data-cat] .wb-pop-ic`)·작업대 빈 칸 칩(`.wb-chip[data-cat]`)·작업대 칸 헤더 아이콘(`.wb-pane[data-cat] .wb-pane-ic`)**에도 적용. 전부 theme.css의 `[data-cat]{--cat:…}` 전역 매핑 + `var(--cat)` 참조 한 시스템. **새 카테고리 추가 시**: sidebar.js에 `key` + theme.css에 `--cat-<key>`(라이트/다크) 색 + `[data-cat=<key>]` 매핑 + 홈 `.grid`에 `data-cat`를 함께 추가해야 색조가 적용됨.
+- **카테고리별 아이콘 색조 차별화 — 완료(2026-06-14).** 9개 카테고리에 "밤의 종이" 팔레트와 어울리는 고유 색조를 부여(사이드바 아이콘 + 홈 카드 아이콘; 홈 카드는 아이콘 칩 없이 아이콘을 제목 왼쪽에 두고(2026-11-22 impeccable layout 적용: 칩 위·제목 아래 구조 → 좌우 배치), 호버 시 아이콘·제목이 카테고리 색으로 바뀜). 구조: ① `sidebar.js`의 각 `CATEGORIES` 항목에 `key`(image/text/life/finance/work/color/dev/**fun**/inst) → `render()`가 사이드바 `.grp`에 `data-cat` 부여, ② `all/index.html`의 9개 `.grid`(홈 `index.html`의 카테고리 `.grid`도)에 같은 `data-cat`, ③ `theme.css`가 `--cat-<key>` 색 변수(라이트 + 다크 한 톤 밝게)를 정의하고 `[data-cat=<key>]{--cat:…}`로 매핑한 뒤 `.side .grp[data-cat] .navlink .ic`·`.grid[data-cat] .card .ic`가 `var(--cat)` 참조. **카테고리 색조 적용 범위**(2026-06-14 확장): 사이드바·홈 카드 외에 **홈 인기 도구 행(`.feat-card[data-cat]`)·가이드 허브 카드(`.guide-grid[data-cat]` → `.gi-cat`)·작업대 도구 선택 창(`.wb-pop-grp[data-cat] .wb-pop-ic`)·작업대 빈 칸 칩(`.wb-chip[data-cat]`)·작업대 칸 헤더 아이콘(`.wb-pane[data-cat] .wb-pane-ic`)**에도 적용. 전부 theme.css의 `[data-cat]{--cat:…}` 전역 매핑 + `var(--cat)` 참조 한 시스템. **새 카테고리 추가 시**: sidebar.js에 `key` + theme.css에 `--cat-<key>`(라이트/다크) 색 + `[data-cat=<key>]` 매핑 + /all/·홈 `.grid`에 `data-cat`를 함께 추가해야 색조가 적용됨.

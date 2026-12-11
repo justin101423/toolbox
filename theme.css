@@ -127,7 +127,7 @@ html[data-theme="dark"] {
 .side .grp[data-cat] .navlink .ic { color:var(--cat); opacity:1; }
 .side .grp[data-cat] .navlink:hover::before { background:var(--cat); }
 
-/* 사이드바 카테고리 링크(홈 섹션 /#cat-<key>로 이동) — 색 점 + 도구 개수 */
+/* 사이드바 카테고리 링크(전체 도구 섹션 /all/#cat-<key>로 이동) — 색 점 + 도구 개수 */
 .side .catlink .ic { display:flex; align-items:center; justify-content:center; }
 .side .catlink .ic::after { content:""; width:8px; height:8px; border-radius:2px; background:var(--cat); }
 .side .catlink:hover::before { background:var(--cat); }

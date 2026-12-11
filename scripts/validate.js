@@ -4,10 +4,11 @@
  * ---------------------------------------------------------------------------
  * 로컬: `node scripts/validate.js`  /  CI: .github/workflows/validate.yml
  * 도구 추가 때 손으로 하던 점검을 자동화한다:
- *   ① 단일 출처(sidebar.js)의 모든 슬러그가 폴더·홈 카드에 다 있는지
- *      + 색인 정책(scripts/indexed.json)과 sitemap·noindex 메타가 일치하는지
+ *   ① 단일 출처(sidebar.js)의 모든 슬러그가 폴더에 있고, hidden이 아닌 슬러그는 전체 도구(/all/) 카드에 있는지
+ *      + 홈 카드 = 색인 대상 도구(indexed.json tools)와 정확히 같은지
+ *      + 색인 정책(scripts/indexed.json)과 sitemap·noindex 메타가 일치하는지(/all/은 noindex·sitemap 제외)
  *   ② 사이드바에 없는 "고아" 도구 폴더가 없는지
- *   ③ 보호 파일 존재 + 모든 도구 페이지에 AdSense 스크립트(404.html은 없어야)
+ *   ③ 보호 파일 존재 + 모든 도구 페이지에 AdSense 스크립트(404.html·all/index.html은 없어야)
  *   ④ 각 도구 페이지의 JSON-LD 가 유효한 JSON 인지
  *   ⑤ 내부 링크(href/src="/...")가 실제 존재하는 파일/폴더를 가리키는지
  * 실패가 하나라도 있으면 종료코드 1.
@@ -28,6 +29,8 @@ const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const sidebar = read("sidebar.js");
 const slugs = [...sidebar.matchAll(/\{\s*slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 const slugSet = new Set(slugs);
+// hidden: true 도구 = 페이지는 유지, 목록(사이드바·/all/·작업대)에서만 제외
+const hiddenSet = new Set([...sidebar.matchAll(/\{\s*slug:\s*"([^"]+)"[^}]*hidden:\s*true/g)].map((m) => m[1]));
 if (slugs.length !== slugSet.size) fail("sidebar.js에 중복 슬러그가 있습니다");
 
 // ── 보호 파일 ──────────────────────────────────────────────────────────────
@@ -38,6 +41,10 @@ for (const f of ["CNAME", "ads.txt", "robots.txt", "privacy.html"]) {
 
 // ── 슬러그별: 폴더·AdSense·JSON-LD·sitemap·홈 카드 ──────────────────────────
 const indexHtml = exists("index.html") ? read("index.html") : "";
+const allHtml = exists("all/index.html") ? read("all/index.html") : "";
+const cardSlugs = (html) => new Set([...html.matchAll(/<a class="card" href="\/([^/"]+)\/"/g)].map((m) => m[1]));
+const homeCards = cardSlugs(indexHtml);
+const allCards = cardSlugs(allHtml);
 const sitemap = exists("sitemap.xml") ? read("sitemap.xml") : "";
 
 // 색인 정책(scripts/indexed.json): 색인 대상 ⇔ sitemap 포함 ⇔ noindex 메타 없음
@@ -63,7 +70,10 @@ for (const slug of slugs) {
   const html = read(page);
   if (!html.includes(ADS)) fail(`AdSense 스크립트 없음: ${page}`);
   checkIndexPolicy(slug, `https://dogubox.shop/${slug}/`, html, keepTools.has(slug));
-  if (!indexHtml.includes(`href="/${slug}/"`)) fail(`홈 허브 카드 없음: ${slug}`);
+  if (hiddenSet.has(slug)) { if (allCards.has(slug)) fail(`hidden 도구가 /all/에 있음: ${slug}`); }
+  else if (!allCards.has(slug)) fail(`전체 도구(/all/) 카드 없음: ${slug}`);
+  if (keepTools.has(slug) && !homeCards.has(slug)) fail(`색인 도구인데 홈 카드 없음: ${slug}`);
+  if (!keepTools.has(slug) && homeCards.has(slug)) fail(`색인 제외 도구가 홈 카드에 있음: ${slug}`);
   for (const ld of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(ld[1]); } catch (e) { fail(`JSON-LD 파싱 실패: ${page}`); break; }
   }
@@ -71,7 +81,7 @@ for (const slug of slugs) {
 }
 
 // ── 고아 폴더(사이드바에 없는 도구 폴더) 탐지 ──────────────────────────────
-const SKIP_DIRS = new Set(["guide", "scripts", "node_modules"]);
+const SKIP_DIRS = new Set(["guide", "scripts", "node_modules", "all"]); // all = 전체 도구 목록 페이지(도구 아님)
 for (const ent of fs.readdirSync(ROOT, { withFileTypes: true })) {
   if (!ent.isDirectory() || ent.name.startsWith(".")) continue;
   if (SKIP_DIRS.has(ent.name)) continue;
@@ -79,11 +89,16 @@ for (const ent of fs.readdirSync(ROOT, { withFileTypes: true })) {
     fail(`사이드바에 없는 도구 폴더(고아): ${ent.name}/`);
 }
 
-// ── 404.html 은 AdSense 없어야(오류 페이지 광고 금지 정책) ──────────────────
-if (exists("404.html")) {
-  if (read("404.html").includes(ADS)) fail("404.html에 AdSense 스크립트가 있습니다(정책 위반)");
+// ── 404.html·all/index.html 은 AdSense 없어야(오류·탐색 전용 페이지엔 광고 금지 정책) ──
+for (const f of ["404.html", "all/index.html"]) {
+  if (!exists(f)) continue;
+  if (read(f).includes(ADS)) fail(`${f}에 AdSense 스크립트가 있습니다(정책 위반)`);
   else passed++;
 }
+// ── /all/ 은 noindex + sitemap 제외 ─────────────────────────────────────────
+if (!allHtml) fail("all/index.html 없음");
+else if (!allHtml.includes(NOINDEX) || sitemap.includes("<loc>https://dogubox.shop/all/</loc>")) fail("all/index.html: noindex 없음 또는 sitemap 포함");
+else passed++;
 
 // ── 내부 링크 검사 ─────────────────────────────────────────────────────────
 function collectHtml(dir, out) {

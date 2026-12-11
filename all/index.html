@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 전체 도구 — 카테고리별 도구 목록 | 도구상자 -->
+<!-- ★AdSense 스크립트 의도적 미포함: 게시자 콘텐츠 없는 탐색용 링크 목록(404.html과 같은 예외, CLAUDE.md 규칙 2) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 도구 — 도구상자</title>
+<meta name="description" content="도구상자의 모든 무료 온라인 도구를 카테고리별로 모아 둔 목록입니다. 이미지·PDF, 텍스트, 생활, 금융, 생산성, 디자인, 개발자, 재미, 악기 도구를 검색해 찾을 수 있습니다.">
+<link rel="canonical" href="https://dogubox.shop/all/">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0" crossorigin="anonymous">
+
+<link rel="stylesheet" href="/tool-page.css">
+<link rel="stylesheet" href="/theme.css">
+<style>
+/* 홈(index.html 인라인)의 카드 그리드·검색 스타일 중 이 페이지에 필요한 부분만 복사.
+   tool-page.css에 옮기지 않은 이유: 200여 도구 페이지가 그 파일을 쓰는데 일부는 자체 .card/.grid가 있어 충돌 위험 */
+.inner{max-width:1280px}
+.inner>h1,.inner>.lede{max-width:860px}
+.sec-label{font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:-.01em;color:var(--ink);margin:40px 0 15px}
+.sec-label::before{width:7px;height:7px}
+.sec-label .cnt{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:100px;padding:2px 9px;flex:none}
+[id]{scroll-margin-top:84px}
+.search-wrap{position:relative;max-width:600px;margin-top:4px}
+.search-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3);pointer-events:none}
+.search-wrap input{width:100%;font-family:var(--kr);font-size:15px;padding:13px 16px 13px 42px;border:1px solid var(--line-2);border-radius:100px;background:var(--card);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.search-wrap input::placeholder{color:var(--ink-3)}
+.search-wrap input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(223,67,36,.13)}
+.no-result{display:none;max-width:860px;color:var(--ink-2);font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-top:24px}
+.no-result b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:24px 1fr;column-gap:13px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px 14px;transition:transform .18s ease,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:5px 7px 0 rgba(27,26,30,.08)}
+.card .ic{grid-row:1 / span 2;width:24px;height:24px;padding-top:1px;display:flex;align-items:center;justify-content:center}
+.card .ic svg{width:22px;height:22px;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ic svg{transform:scale(1.12)}
+.card h3{font-size:15.5px;font-weight:700;margin:0 0 3px;line-height:1.3;letter-spacing:-.02em;transition:color .15s}
+.card p{font-size:13px;color:var(--ink-2);line-height:1.45}
+</style>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
+
+<div class="topbar">
+  <a class="brand" href="/">
+    <div class="mark">도</div>
+    <div><b>도구상자</b><span>FREE ONLINE TOOLS</span></div>
+  </a>
+  <div class="spacer"></div>
+  <button id="darkModeToggle" class="theme-toggle" type="button" aria-label="다크 모드로 전환">🌙</button>
+  <button class="menu-btn" onclick="document.querySelector('.side').classList.toggle('open')">메뉴</button>
+</div>
+
+<div class="app">
+  <aside class="side" id="sidebar">
+    <noscript><a class="navlink" href="/"><span class="ic">←</span> 모든 도구</a></noscript>
+  </aside>
+
+  <main class="main">
+    <div class="inner">
+      <a class="crumb" href="/">← 홈</a>
+      <h1>전체 도구</h1>
+      <p class="lede">도구상자의 도구 <b id="all-count">222</b>개를 카테고리별로 모두 모았습니다. 이름이나 쓰임새로 검색해 보세요.</p>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="tool-search" type="search" autocomplete="off" placeholder="도구 검색 — 예: 이미지, qr, 타로, 피아노" aria-label="도구 검색">
+      </div>
+      <div class="no-result" id="no-result">‘<b id="nr-q"></b>’에 대한 검색 결과가 없습니다. 다른 키워드로 검색해 보세요.</div>
+
+      <div class="sec-label" id="cat-image">이미지 · PDF</div>
+      <div class="grid" data-cat="image">
+        <a class="card" href="/image-converter/"><div class="ic" data-icon="image">🖼</div><h3>이미지 포맷 변환</h3><p>PNG · JPG · WebP 서로 변환</p></a>
+        <a class="card" href="/image-compressor/"><div class="ic" data-icon="shrink">📉</div><h3>이미지 압축·리사이즈</h3><p>용량 줄이고 크기 조절</p></a>
+        <a class="card" href="/image-resizer/"><div class="ic" data-icon="scaling">↔</div><h3>이미지 크기 조절</h3><p>사진 픽셀 사이즈 변경</p></a>
+        <a class="card" href="/image-upscale/"><div class="ic" data-icon="image-up">⤴</div><h3>이미지 업스케일·확대</h3><p>2~4배 확대·선명화</p></a>
+        <a class="card" href="/image-crop/"><div class="ic" data-icon="crop">⛶</div><h3>이미지 자르기</h3><p>드래그로 원하는 영역 크롭</p></a>
+        <a class="card" href="/instagram-grid/"><div class="ic" data-icon="layout-grid">🔳</div><h3>인스타 9분할 그리드</h3><p>사진을 3×3·파노라마로 분할</p></a>
+        <a class="card" href="/image-border/"><div class="ic" data-icon="frame">🖼</div><h3>이미지 테두리·여백</h3><p>여백·정사각형 만들기</p></a>
+        <a class="card" href="/profile-picture/"><div class="ic" data-icon="squircle">🟢</div><h3>원형·둥근 프로필 사진</h3><p>사진 동그랗게 자르기(PNG)</p></a>
+        <a class="card" href="/image-rotate/"><div class="ic" data-icon="rotate-cw">🔄</div><h3>이미지 회전·뒤집기</h3><p>90° 회전·좌우상하 반전</p></a>
+        <a class="card" href="/image-adjust/"><div class="ic" data-icon="sliders-horizontal">🎚</div><h3>밝기·대비·채도 조절</h3><p>사진 색감 보정</p></a>
+        <a class="card" href="/image-filter/"><div class="ic" data-icon="contrast">🌗</div><h3>흑백·세피아 필터</h3><p>흑백·세피아·밝기 조절</p></a>
+        <a class="card" href="/image-invert/"><div class="ic" data-icon="invert">◐</div><h3>이미지 색 반전</h3><p>네거티브·흑백 반전</p></a>
+        <a class="card" href="/watermark/"><div class="ic" data-icon="stamp">💧</div><h3>이미지 워터마크</h3><p>텍스트·로고 워터마크 합성</p></a>
+        <a class="card" href="/image-blur/"><div class="ic" data-icon="eye-off">🫥</div><h3>이미지 모자이크·블러</h3><p>얼굴·번호판 가리기</p></a>
+        <a class="card" href="/bg-remover/"><div class="ic" data-icon="eraser">✂️</div><h3>이미지 배경 제거(누끼)</h3><p>AI로 배경 자동 삭제</p></a>
+        <a class="card" href="/image-merge/"><div class="ic" data-icon="grid-2x2">🧩</div><h3>이미지 합치기·콜라주</h3><p>여러 장 이어붙이기·콜라주</p></a>
+        <a class="card" href="/meme-generator/"><div class="ic" data-icon="sticker">😆</div><h3>밈·짤 생성기</h3><p>사진에 자막 넣기</p></a>
+        <a class="card" href="/id-photo/"><div class="ic" data-icon="id-card">🪪</div><h3>증명사진 규격 맞추기</h3><p>여권·이력서·비자 규격 크롭</p></a>
+        <a class="card" href="/remove-exif/"><div class="ic" data-icon="map-pin-off">🛡</div><h3>EXIF·위치정보 제거</h3><p>사진 GPS·메타데이터 삭제</p></a>
+        <a class="card" href="/image-info/"><div class="ic" data-icon="aperture">🔍</div><h3>이미지 정보 보기</h3><p>해상도·용량·EXIF 확인</p></a>
+        <a class="card" href="/heic-to-jpg/"><div class="ic" data-icon="image-down">📥</div><h3>HEIC → JPG 변환</h3><p>아이폰 HEIC를 JPG로</p></a>
+        <a class="card" href="/svg-to-png/"><div class="ic" data-icon="image-plus">🖼</div><h3>SVG → PNG 변환</h3><p>벡터를 원하는 크기 PNG로</p></a>
+        <a class="card" href="/image-base64/"><div class="ic" data-icon="image-up">🖼</div><h3>이미지 ↔ Base64</h3><p>data URI 인코딩·디코딩</p></a>
+        <a class="card" href="/image-ocr/"><div class="ic" data-icon="scan-text">🔎</div><h3>이미지 OCR·글자 추출</h3><p>사진 속 한글·영문 추출</p></a>
+        <a class="card" href="/image-ascii/"><div class="ic" data-icon="grid-3x3">🔡</div><h3>이미지 → ASCII 아트</h3><p>사진을 문자 그림으로</p></a>
+        <a class="card" href="/gif-maker/"><div class="ic" data-icon="film">🎞</div><h3>이미지로 GIF 만들기</h3><p>사진 여러 장을 움짤로</p></a>
+        <a class="card" href="/video-to-gif/"><div class="ic" data-icon="clapperboard">🎬</div><h3>동영상 → GIF 변환</h3><p>영상 구간을 움짤로</p></a>
+        <a class="card" href="/pdf-merge/"><div class="ic" data-icon="files">📄</div><h3>PDF 합치기</h3><p>여러 PDF를 하나로</p></a>
+        <a class="card" href="/pdf-split/"><div class="ic" data-icon="scissors">✂</div><h3>PDF 페이지 분할</h3><p>원하는 페이지만 추출</p></a>
+        <a class="card" href="/pdf-organize/"><div class="ic" data-icon="file-cog">🗂</div><h3>PDF 회전·페이지 정리</h3><p>회전·삭제·순서·추출</p></a>
+        <a class="card" href="/pdf-compressor/"><div class="ic" data-icon="file-archive">🗜</div><h3>PDF 용량 줄이기</h3><p>스캔 PDF 가볍게 압축</p></a>
+        <a class="card" href="/pdf-watermark/"><div class="ic" data-icon="copyright">©</div><h3>PDF 워터마크</h3><p>텍스트·이미지 워터마크</p></a>
+        <a class="card" href="/pdf-page-numbers/"><div class="ic" data-icon="file-digit">#</div><h3>PDF 페이지 번호 넣기</h3><p>쪽 번호 자동 삽입</p></a>
+        <a class="card" href="/image-to-pdf/"><div class="ic" data-icon="file-image">🖼</div><h3>이미지 → PDF</h3><p>사진들을 PDF로 묶기</p></a>
+        <a class="card" href="/pdf-to-image/"><div class="ic" data-icon="images">▧</div><h3>PDF → 이미지</h3><p>PDF 페이지를 JPG·PNG로</p></a>
+        <a class="card" href="/pdf-to-text/"><div class="ic" data-icon="file-search">🔍</div><h3>PDF → 텍스트 추출</h3><p>PDF 글자 복사·추출</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-text">텍스트 · 생성</div>
+      <div class="grid" data-cat="text">
+        <a class="card" href="/word-counter/"><div class="ic" data-icon="type">🔤</div><h3>글자수 세기</h3><p>글자·단어·바이트 카운트</p></a>
+        <a class="card" href="/word-frequency/"><div class="ic" data-icon="bar-chart-3">📊</div><h3>단어 빈도 분석기</h3><p>키워드 등장 횟수·비율</p></a>
+        <a class="card" href="/clean-text/"><div class="ic" data-icon="remove-formatting">🧹</div><h3>공백·줄바꿈 정리</h3><p>불필요한 공백·줄바꿈 정리</p></a>
+        <a class="card" href="/text-replace/"><div class="ic" data-icon="replace">🔁</div><h3>텍스트 찾기·바꾸기</h3><p>한 번에 일괄 치환</p></a>
+        <a class="card" href="/remove-duplicate-lines/"><div class="ic" data-icon="list-x">🗑</div><h3>중복 줄 제거</h3><p>중복된 줄 찾아 제거</p></a>
+        <a class="card" href="/sort-lines/"><div class="ic" data-icon="arrow-down-up">↕</div><h3>텍스트 줄 정렬</h3><p>줄 단위 정렬·섞기</p></a>
+        <a class="card" href="/list-converter/"><div class="ic" data-icon="wrap-text">↩</div><h3>줄바꿈 ↔ 쉼표 변환기</h3><p>목록·구분자 변환</p></a>
+        <a class="card" href="/instagram-linebreak/"><div class="ic" data-icon="instagram">📷</div><h3>인스타 줄바꿈</h3><p>캡션 줄바꿈 깨짐 해결</p></a>
+        <a class="card" href="/line-numbers/"><div class="ic" data-icon="list-ordered">🔢</div><h3>줄 번호 매기기</h3><p>각 줄 앞 번호 추가</p></a>
+        <a class="card" href="/case-converter/"><div class="ic" data-icon="case-sensitive">Aa</div><h3>대소문자·표기 변환</h3><p>camelCase·snake_case 등</p></a>
+        <a class="card" href="/text-reverser/"><div class="ic" data-icon="arrow-left-right">⇄</div><h3>글자 거꾸로·뒤집기</h3><p>글자·단어·줄 반전, 거꾸로 글자</p></a>
+        <a class="card" href="/morse-code/"><div class="ic" data-icon="radio">··—</div><h3>모스부호 변환기</h3><p>텍스트 ↔ 모스부호·소리</p></a>
+        <a class="card" href="/text-diff/"><div class="ic" data-icon="diff">±</div><h3>텍스트 비교 (diff)</h3><p>두 글의 차이 색 표시</p></a>
+        <a class="card" href="/reading-time/"><div class="ic" data-icon="book-open">📖</div><h3>읽는 시간 계산기</h3><p>묵독·낭독 시간 계산</p></a>
+        <a class="card" href="/fancy-text/"><div class="ic" data-icon="wand-sparkles">✨</div><h3>꾸미기 글자 변환</h3><p>유니코드 특수 글꼴</p></a>
+        <a class="card" href="/handwriting/"><div class="ic" data-icon="pen-tool">✍</div><h3>손글씨 생성기</h3><p>손글씨 글꼴 이미지로 저장</p></a>
+        <a class="card" href="/nickname-generator/"><div class="ic" data-icon="user-round">🙂</div><h3>랜덤 닉네임 생성기</h3><p>귀여운 별명·아이디 추천</p></a>
+        <a class="card" href="/special-characters/"><div class="ic" data-icon="smile">☺</div><h3>특수문자·이모지</h3><p>기호 클릭하면 복사</p></a>
+        <a class="card" href="/kaomoji/"><div class="ic" data-icon="smile-plus">ツ</div><h3>카오모지 이모티콘</h3><p>얼굴 텍스트 클릭 복사</p></a>
+        <a class="card" href="/romanizer/"><div class="ic" data-icon="spell-check">🔤</div><h3>한글 → 로마자</h3><p>이름·주소 로마자 표기</p></a>
+        <a class="card" href="/keyboard-typo/"><div class="ic" data-icon="languages">⌨</div><h3>한/영 오타 변환</h3><p>ㅁㄴㅇㄹ↔asdf 변환</p></a>
+        <a class="card" href="/hangul-chosung/"><div class="ic" data-icon="whole-word">ㅊㅅ</div><h3>초성 추출기</h3><p>한글 초성·자모 분리</p></a>
+        <a class="card" href="/number-to-korean/"><div class="ic" data-icon="banknote">💵</div><h3>숫자 → 한글 금액</h3><p>일금 …원정 변환</p></a>
+        <a class="card" href="/tts/"><div class="ic" data-icon="volume-2">🔊</div><h3>텍스트 → 음성(TTS)</h3><p>글 읽어 주기</p></a>
+        <a class="card" href="/qr-code/"><div class="ic" data-icon="qr-code">▦</div><h3>QR코드 생성</h3><p>링크·텍스트를 QR로</p></a>
+        <a class="card" href="/qr-reader/"><div class="ic" data-icon="scan-line">📷</div><h3>QR코드 읽기</h3><p>이미지·카메라로 QR 스캔</p></a>
+        <a class="card" href="/barcode-generator/"><div class="ic" data-icon="barcode">▥</div><h3>바코드 생성기</h3><p>CODE128·EAN 바코드 PNG</p></a>
+        <a class="card" href="/password-generator/"><div class="ic" data-icon="key-round">🔑</div><h3>비밀번호 생성</h3><p>안전한 무작위 비밀번호</p></a>
+        <a class="card" href="/password-strength/"><div class="ic" data-icon="shield-check">🛡</div><h3>비밀번호 강도 검사</h3><p>점수·등급·개선 팁</p></a>
+        <a class="card" href="/lorem-ipsum/"><div class="ic" data-icon="pilcrow">¶</div><h3>로렘 입숨 생성기</h3><p>디자인용 더미 텍스트</p></a>
+        <a class="card" href="/json-formatter/"><div class="ic" data-icon="braces">{ }</div><h3>JSON 포매터</h3><p>정렬·검사·압축</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-life">생활 · 편의</div>
+      <div class="grid" data-cat="life">
+        <a class="card" href="/calculator/"><div class="ic" data-icon="calculator">🧮</div><h3>계산기(공학용)</h3><p>삼각·로그·괄호 계산</p></a>
+        <a class="card" href="/percentage-calculator/"><div class="ic" data-icon="percent">%</div><h3>퍼센트 계산기</h3><p>비율·증감률·할인 계산</p></a>
+        <a class="card" href="/dutch-pay/"><div class="ic" data-icon="split">🧾</div><h3>더치페이 계산기</h3><p>모임 비용 1/N·엔빵 정산</p></a>
+        <a class="card" href="/statistics-calculator/"><div class="ic" data-icon="sigma">Σ</div><h3>통계 계산기</h3><p>평균·중앙값·표준편차</p></a>
+        <a class="card" href="/gcd-lcm/"><div class="ic" data-icon="divide">÷</div><h3>최대공약수·최소공배수</h3><p>GCD·LCM 한 번에</p></a>
+        <a class="card" href="/area-calculator/"><div class="ic" data-icon="shapes">▱</div><h3>도형 면적 계산기</h3><p>사각형·삼각형·원 면적</p></a>
+        <a class="card" href="/quadratic-equation/"><div class="ic" data-icon="radical">√</div><h3>이차방정식 계산기</h3><p>근의 공식·판별식</p></a>
+        <a class="card" href="/electricity-bill/"><div class="ic" data-icon="zap">⚡</div><h3>전기요금 계산기</h3><p>주택용 누진제 청구액</p></a>
+        <a class="card" href="/fuel-cost/"><div class="ic" data-icon="fuel">⛽</div><h3>유류비·연비 계산기</h3><p>주유비·km당 비용·정산</p></a>
+        <a class="card" href="/parcel-weight/"><div class="ic" data-icon="box">📦</div><h3>택배 부피무게 계산기</h3><p>부피무게·적용무게 비교</p></a>
+        <a class="card" href="/unit-converter/"><div class="ic" data-icon="ruler">📏</div><h3>단위 변환</h3><p>길이·무게·온도·넓이·부피</p></a>
+        <a class="card" href="/pyeong-converter/"><div class="ic" data-icon="house">🏠</div><h3>평 ↔ ㎡ 변환</h3><p>평수·제곱미터 즉시 변환</p></a>
+        <a class="card" href="/size-converter/"><div class="ic" data-icon="shirt">👕</div><h3>옷·신발 사이즈 변환</h3><p>한국·US·EU·일본</p></a>
+        <a class="card" href="/roman-numerals/"><div class="ic" data-icon="scroll">Ⅹ</div><h3>로마 숫자 변환기</h3><p>아라비아 ↔ 로마 숫자</p></a>
+        <a class="card" href="/cooking-converter/"><div class="ic" data-icon="utensils">🥄</div><h3>요리 계량 변환기</h3><p>컵·큰술 ↔ g·ml</p></a>
+        <a class="card" href="/age-calculator/"><div class="ic" data-icon="cake">🎂</div><h3>만 나이 계산기</h3><p>생년월일로 만 나이·생일</p></a>
+        <a class="card" href="/dday-calculator/"><div class="ic" data-icon="calendar-days">📅</div><h3>D-Day · 날짜 계산</h3><p>남은 일수·며칠 뒤 날짜</p></a>
+        <a class="card" href="/anniversary/"><div class="ic" data-icon="calendar-heart">💕</div><h3>100일·기념일 계산기</h3><p>커플 디데이·만난 지 며칠</p></a>
+        <a class="card" href="/due-date-calculator/"><div class="ic" data-icon="baby">👶</div><h3>출산 예정일 계산기</h3><p>임신 주수·예정일 계산</p></a>
+        <a class="card" href="/ovulation-calculator/"><div class="ic" data-icon="heart">💗</div><h3>배란일·가임기 계산기</h3><p>생리주기로 배란일 예측</p></a>
+        <a class="card" href="/business-days/"><div class="ic" data-icon="calendar-check">🗓</div><h3>근무일수·영업일 계산기</h3><p>주말·공휴일 제외 일수</p></a>
+        <a class="card" href="/military-discharge/"><div class="ic" data-icon="shield">🪖</div><h3>전역일 계산기</h3><p>전역일·진급일·복무 D-Day</p></a>
+        <a class="card" href="/lunar-solar-converter/"><div class="ic" data-icon="moon">🌙</div><h3>음력 ↔ 양력 변환</h3><p>윤달까지 정확히 변환</p></a>
+        <a class="card" href="/timezone-converter/"><div class="ic" data-icon="globe">🌍</div><h3>세계 시간 변환</h3><p>도시별 시차 변환</p></a>
+        <a class="card" href="/stopwatch-timer/"><div class="ic" data-icon="timer">⏱</div><h3>스톱워치·타이머</h3><p>랩 기록·카운트다운</p></a>
+        <a class="card" href="/sleep-calculator/"><div class="ic" data-icon="bed">🛏</div><h3>수면 시간 계산기</h3><p>90분 주기 취침·기상</p></a>
+        <a class="card" href="/blood-alcohol/"><div class="ic" data-icon="beer">🍺</div><h3>혈중알코올농도 계산기</h3><p>음주 후 운전 가능 시간 추정</p></a>
+        <a class="card" href="/bmi-calculator/"><div class="ic" data-icon="scale">⚖</div><h3>BMI 계산기</h3><p>키·몸무게로 체질량지수</p></a>
+        <a class="card" href="/calorie-calculator/"><div class="ic" data-icon="flame">🔥</div><h3>기초대사량·칼로리 계산기</h3><p>BMR·하루 권장 칼로리</p></a>
+        <a class="card" href="/exercise-calories/"><div class="ic" data-icon="dumbbell">🏋</div><h3>운동 칼로리 소모 계산기</h3><p>운동별 소모 열량</p></a>
+        <a class="card" href="/body-fat/"><div class="ic" data-icon="percent">📊</div><h3>체지방률 계산기</h3><p>미해군 둘레 공식 추정</p></a>
+        <a class="card" href="/one-rep-max/"><div class="ic" data-icon="weight">🏋</div><h3>1RM 최대중량 계산기</h3><p>든 무게·횟수로 1RM</p></a>
+        <a class="card" href="/child-height/"><div class="ic" data-icon="baby">👶</div><h3>자녀 키 예측 계산기</h3><p>부모 키로 예상 성인 키</p></a>
+        <a class="card" href="/gpa-calculator/"><div class="ic" data-icon="graduation-cap">🎓</div><h3>학점·GPA 계산기</h3><p>대학 평점 계산</p></a>
+        <a class="card" href="/typing-speed/"><div class="ic" data-icon="keyboard">⌨</div><h3>타자 속도 측정</h3><p>타수(CPM)·정확도 측정</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-finance">금융</div>
+      <div class="grid" data-cat="finance">
+        <a class="card" href="/salary-calculator/"><div class="ic" data-icon="wallet">💰</div><h3>연봉 실수령액 계산기</h3><p>4대보험·세금 공제 후 월급</p></a>
+        <a class="card" href="/wage-calculator/"><div class="ic" data-icon="banknote">💵</div><h3>시급·주휴수당 계산기</h3><p>주휴수당 포함 알바비</p></a>
+        <a class="card" href="/unemployment-benefit/"><div class="ic" data-icon="umbrella">☂</div><h3>실업급여 계산기</h3><p>구직급여 수급액·일수</p></a>
+        <a class="card" href="/health-insurance/"><div class="ic" data-icon="heart-pulse">💗</div><h3>건강보험료 계산기</h3><p>직장가입자 보험료</p></a>
+        <a class="card" href="/four-insurances/"><div class="ic" data-icon="shield-plus">🛡</div><h3>4대보험 계산기</h3><p>국민연금·건강·고용보험 공제</p></a>
+        <a class="card" href="/national-pension/"><div class="ic" data-icon="umbrella">⛱</div><h3>국민연금 예상수령액</h3><p>가입기간·소득으로 노령연금</p></a>
+        <a class="card" href="/severance-pay/"><div class="ic" data-icon="briefcase">💼</div><h3>퇴직금 계산기</h3><p>평균임금 기준 예상 퇴직금</p></a>
+        <a class="card" href="/loan-calculator/"><div class="ic" data-icon="landmark">🏦</div><h3>대출 이자 계산기</h3><p>원리금균등·원금균등 월 상환액</p></a>
+        <a class="card" href="/savings-calculator/"><div class="ic" data-icon="piggy-bank">🐷</div><h3>적금·예금 이자 계산기</h3><p>만기 수령액·세후 이자</p></a>
+        <a class="card" href="/dsr-calculator/"><div class="ic" data-icon="scale">⚖</div><h3>DSR·DTI 계산기</h3><p>총부채원리금상환비율</p></a>
+        <a class="card" href="/jeonse-conversion/"><div class="ic" data-icon="repeat">🔁</div><h3>전월세 전환 계산기</h3><p>전세 ↔ 월세 전환율</p></a>
+        <a class="card" href="/housing-subscription/"><div class="ic" data-icon="house">🏠</div><h3>주택청약 가점 계산기</h3><p>청약 가점 84점 만점</p></a>
+        <a class="card" href="/compound-interest/"><div class="ic" data-icon="trending-up">📈</div><h3>복리 계산기</h3><p>복리 효과·미래 자산 계산</p></a>
+        <a class="card" href="/stock-average/"><div class="ic" data-icon="trending-down">📉</div><h3>물타기(평단가) 계산기</h3><p>추가 매수 후 평균 단가</p></a>
+        <a class="card" href="/stock-profit/"><div class="ic" data-icon="candlestick-chart">📊</div><h3>주식 수익률·손익 계산기</h3><p>수수료·거래세 반영 손익</p></a>
+        <a class="card" href="/dividend-calculator/"><div class="ic" data-icon="coins">🪙</div><h3>배당금 계산기</h3><p>세후 배당금·시가배당률</p></a>
+        <a class="card" href="/target-price/"><div class="ic" data-icon="target">🎯</div><h3>목표가·손절가 계산기</h3><p>목표 수익률로 매도가 계산</p></a>
+        <a class="card" href="/car-tax/"><div class="ic" data-icon="car">🚗</div><h3>자동차세 계산기</h3><p>배기량·차령별 연세액</p></a>
+        <a class="card" href="/acquisition-tax/"><div class="ic" data-icon="building-2">🏢</div><h3>취득세 계산기</h3><p>주택 취득세·교육세·농특세</p></a>
+        <a class="card" href="/brokerage-fee/"><div class="ic" data-icon="handshake">🤝</div><h3>부동산 중개수수료 계산기</h3><p>매매·전세·월세 복비</p></a>
+        <a class="card" href="/gift-tax/"><div class="ic" data-icon="gift">🎁</div><h3>증여세 계산기</h3><p>증여재산공제·세율로 납부액</p></a>
+        <a class="card" href="/inheritance-tax/"><div class="ic" data-icon="scroll-text">📜</div><h3>상속세 계산기</h3><p>상속공제·세율로 납부세액</p></a>
+        <a class="card" href="/comprehensive-income-tax/"><div class="ic" data-icon="receipt-text">🧾</div><h3>종합소득세 계산기</h3><p>과세표준·세율로 산출세액</p></a>
+        <a class="card" href="/capital-gains-tax/"><div class="ic" data-icon="building">🏘</div><h3>양도소득세 계산기</h3><p>부동산 양도차익·세율(참고용)</p></a>
+        <a class="card" href="/vat-calculator/"><div class="ic" data-icon="receipt">🧾</div><h3>부가가치세 계산기</h3><p>공급가·부가세·합계 변환</p></a>
+        <a class="card" href="/discount-calculator/"><div class="ic" data-icon="tag">🏷</div><h3>할인가 계산기</h3><p>할인율·중복할인 계산</p></a>
+        <a class="card" href="/installment-calculator/"><div class="ic" data-icon="hand-coins">💸</div><h3>할부 계산기</h3><p>카드 할부 수수료·월 납입</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-work">직장인 · 생산성</div>
+      <div class="grid" data-cat="work">
+        <a class="card" href="/notepad/"><div class="ic" data-icon="sticky-note">📝</div><h3>임시 메모장</h3><p>자동 저장되는 메모</p></a>
+        <a class="card" href="/todo-list/"><div class="ic" data-icon="list-checks">✅</div><h3>할 일 체크리스트</h3><p>자동 저장 투두 리스트</p></a>
+        <a class="card" href="/pomodoro/"><div class="ic" data-icon="alarm-clock">⏰</div><h3>포모도로 타이머</h3><p>집중·휴식 사이클</p></a>
+        <a class="card" href="/white-noise/"><div class="ic" data-icon="volume-2">🔊</div><h3>백색소음 생성기</h3><p>집중·수면용 노이즈</p></a>
+        <a class="card" href="/annual-leave/"><div class="ic" data-icon="palmtree">🌴</div><h3>연차 계산기</h3><p>입사일 기준 연차 일수</p></a>
+        <a class="card" href="/work-hours/"><div class="ic" data-icon="hourglass">⏳</div><h3>근무시간 계산기</h3><p>출퇴근·휴게·야근 시간</p></a>
+        <a class="card" href="/signature-maker/"><div class="ic" data-icon="pen-tool">✍️</div><h3>서명 만들기</h3><p>전자서명 투명 PNG 저장</p></a>
+        <a class="card" href="/email-signature/"><div class="ic" data-icon="mail">✉️</div><h3>이메일 서명 생성기</h3><p>HTML 메일 서명 만들기</p></a>
+        <a class="card" href="/utm-builder/"><div class="ic" data-icon="link">🔗</div><h3>UTM 빌더</h3><p>마케팅 추적 링크</p></a>
+        <a class="card" href="/device-test/"><div class="ic" data-icon="video">🎥</div><h3>마이크·웹캠 테스트</h3><p>카메라·마이크 점검</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-color">색상 · 디자인</div>
+      <div class="grid" data-cat="color">
+        <a class="card" href="/color-picker/"><div class="ic" data-icon="pipette">🖌</div><h3>컬러 피커·변환</h3><p>HEX·RGB·HSL 변환</p></a>
+        <a class="card" href="/hex-rgb-converter/"><div class="ic" data-icon="arrow-right-left">◑</div><h3>HEX ↔ RGB 변환</h3><p>색상 코드 변환</p></a>
+        <a class="card" href="/color-palette/"><div class="ic" data-icon="palette">🎨</div><h3>컬러 팔레트 생성</h3><p>조화로운 색 조합</p></a>
+        <a class="card" href="/color-shades/"><div class="ic" data-icon="droplet">💧</div><h3>색상 명암 생성기</h3><p>틴트·셰이드 팔레트</p></a>
+        <a class="card" href="/color-extractor/"><div class="ic" data-icon="swatch-book">🔍</div><h3>이미지에서 색 추출</h3><p>사진에서 주요 색 추출</p></a>
+        <a class="card" href="/gradient-generator/"><div class="ic" data-icon="blend">🌈</div><h3>그라데이션 생성기</h3><p>CSS 그라데이션 코드 생성</p></a>
+        <a class="card" href="/mesh-gradient/"><div class="ic" data-icon="spline">🎨</div><h3>메시 그라데이션 생성기</h3><p>멀티 컬러 배경·CSS 복사</p></a>
+        <a class="card" href="/font-preview/"><div class="ic" data-icon="baseline">🔤</div><h3>글꼴 미리보기</h3><p>여러 한글·영문 폰트 비교</p></a>
+        <a class="card" href="/glassmorphism/"><div class="ic" data-icon="layers">🧊</div><h3>글래스모피즘 생성기</h3><p>반투명 유리 효과 CSS</p></a>
+        <a class="card" href="/box-shadow-generator/"><div class="ic" data-icon="box">🌫</div><h3>그림자 생성기</h3><p>box-shadow CSS 생성</p></a>
+        <a class="card" href="/text-shadow-generator/"><div class="ic" data-icon="baseline">🅰</div><h3>text-shadow 생성기</h3><p>글자 그림자 CSS 생성</p></a>
+        <a class="card" href="/border-radius-generator/"><div class="ic" data-icon="squircle">🔲</div><h3>둥글기 생성기</h3><p>border-radius CSS 생성</p></a>
+        <a class="card" href="/clip-path-generator/"><div class="ic" data-icon="pentagon">⬠</div><h3>clip-path 생성기</h3><p>도형 모양 CSS 코드</p></a>
+        <a class="card" href="/cubic-bezier/"><div class="ic" data-icon="spline">〰</div><h3>cubic-bezier 생성기</h3><p>CSS 이징 곡선</p></a>
+        <a class="card" href="/css-unit-converter/"><div class="ic" data-icon="ruler-dimension-line">📐</div><h3>CSS 단위 변환</h3><p>px ↔ rem ↔ em</p></a>
+        <a class="card" href="/contrast-checker/"><div class="ic" data-icon="eye">👁</div><h3>색상 대비 검사</h3><p>WCAG 접근성 대비비</p></a>
+        <a class="card" href="/color-blindness/"><div class="ic" data-icon="glasses">👓</div><h3>색맹 시뮬레이터</h3><p>색각 이상 접근성 확인</p></a>
+        <a class="card" href="/favicon-generator/"><div class="ic" data-icon="app-window">★</div><h3>파비콘 생성</h3><p>favicon.ico와 앱 아이콘</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-dev">개발자 도구</div>
+      <div class="grid" data-cat="dev">
+        <a class="card" href="/encoder-decoder/"><div class="ic" data-icon="file-code">⇄</div><h3>인코더 · 디코더</h3><p>Base64 · URL</p></a>
+        <a class="card" href="/url-parser/"><div class="ic" data-icon="link">🔗</div><h3>URL 쿼리스트링 파서</h3><p>구성 요소·파라미터 분해</p></a>
+        <a class="card" href="/slug-generator/"><div class="ic" data-icon="link-2">🔡</div><h3>슬러그(URL) 생성기</h3><p>한글 제목을 URL 슬러그로</p></a>
+        <a class="card" href="/case-style-converter/"><div class="ic" data-icon="braces">{}</div><h3>개발 표기법 변환</h3><p>camelCase·snake_case</p></a>
+        <a class="card" href="/html-entities/"><div class="ic" data-icon="code-xml">⟨⟩</div><h3>HTML 엔티티 변환기</h3><p>특수문자 인코딩·디코딩</p></a>
+        <a class="card" href="/hash-generator/"><div class="ic" data-icon="hash">🔒</div><h3>Hash 생성</h3><p>MD5 · SHA-256 · SHA-512</p></a>
+        <a class="card" href="/jwt-decoder/"><div class="ic" data-icon="key-square">🔓</div><h3>JWT 디코더</h3><p>토큰 내용 분석</p></a>
+        <a class="card" href="/uuid-generator/"><div class="ic" data-icon="fingerprint">#</div><h3>UUID 생성</h3><p>고유 식별자 발급</p></a>
+        <a class="card" href="/luhn-validator/"><div class="ic" data-icon="credit-card">💳</div><h3>신용카드 번호 검증</h3><p>Luhn 체크섬·카드 종류</p></a>
+        <a class="card" href="/base-converter/"><div class="ic" data-icon="binary">0x</div><h3>진법 변환</h3><p>2·8·10·16진수 변환</p></a>
+        <a class="card" href="/subnet-calculator/"><div class="ic" data-icon="network">🌐</div><h3>서브넷 계산기</h3><p>IP·CIDR 네트워크 범위</p></a>
+        <a class="card" href="/chmod-calculator/"><div class="ic" data-icon="lock">🔒</div><h3>chmod 권한 계산기</h3><p>8진수 ↔ rwx 권한</p></a>
+        <a class="card" href="/timestamp/"><div class="ic" data-icon="clock">🕐</div><h3>타임스탬프 변환</h3><p>Unix 시간 ↔ 날짜</p></a>
+        <a class="card" href="/cron-parser/"><div class="ic" data-icon="calendar-clock">⏰</div><h3>cron 표현식 변환</h3><p>크론 해석·다음 실행</p></a>
+        <a class="card" href="/regex-tester/"><div class="ic" data-icon="regex">.*</div><h3>정규식 테스터</h3><p>정규식 매칭 실시간 확인</p></a>
+        <a class="card" href="/json-yaml/"><div class="ic" data-icon="arrow-left-right">⇆</div><h3>JSON ↔ YAML 변환</h3><p>양방향 변환·복사</p></a>
+        <a class="card" href="/json-xml/"><div class="ic" data-icon="code-xml">⟨⟩</div><h3>JSON ↔ XML 변환</h3><p>양방향 변환</p></a>
+        <a class="card" href="/csv-json/"><div class="ic" data-icon="table">🔀</div><h3>CSV ↔ JSON 변환</h3><p>표 데이터 양방향 변환</p></a>
+        <a class="card" href="/json-to-types/"><div class="ic" data-icon="file-json">🧩</div><h3>JSON → 타입 변환</h3><p>TS·Python·Go</p></a>
+        <a class="card" href="/json-to-java-dto/"><div class="ic" data-icon="coffee">☕</div><h3>JSON → Java DTO</h3><p>Spring 클래스 변환</p></a>
+        <a class="card" href="/table-converter/"><div class="ic" data-icon="table-2">▦</div><h3>표 변환기</h3><p>마크다운·HTML·CSV</p></a>
+        <a class="card" href="/mock-data/"><div class="ic" data-icon="database">🗃</div><h3>더미 데이터 생성기</h3><p>가짜 테스트 데이터 JSON·CSV·SQL</p></a>
+        <a class="card" href="/sql-formatter/"><div class="ic" data-icon="database">🗄</div><h3>SQL 포매터</h3><p>쿼리 정렬·들여쓰기</p></a>
+        <a class="card" href="/markdown-preview/"><div class="ic" data-icon="file-text">📝</div><h3>마크다운 → HTML</h3><p>실시간 미리보기·HTML 복사</p></a>
+        <a class="card" href="/code-image/"><div class="ic" data-icon="code-2">🖼</div><h3>코드 이미지 생성기</h3><p>소스코드를 예쁜 카드 PNG로</p></a>
+        <a class="card" href="/http-status-codes/"><div class="ic" data-icon="server">🌐</div><h3>HTTP 상태 코드</h3><p>1xx~5xx 치트시트</p></a>
+        <a class="card" href="/ascii-table/"><div class="ic" data-icon="table-2">🔡</div><h3>아스키 코드표</h3><p>문자 ↔ ASCII·유니코드</p></a>
+        <a class="card" href="/unicode-escape/"><div class="ic" data-icon="code-2">\u</div><h3>유니코드 이스케이프</h3><p>\uXXXX ↔ 문자 변환</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-fun">재미 · 운세</div>
+      <div class="grid" data-cat="fun">
+        <a class="card" href="/mbti-test/"><div class="ic" data-icon="brain">🧠</div><h3>MBTI 성격유형 테스트</h3><p>16문항 간단 성격 검사</p></a>
+        <a class="card" href="/mbti-compatibility/"><div class="ic" data-icon="handshake">💞</div><h3>MBTI 궁합</h3><p>두 유형 궁합 점수·설명</p></a>
+        <a class="card" href="/egen-teto/"><div class="ic" data-icon="venetian-mask">🎭</div><h3>에겐·테토 테스트</h3><p>에겐/테토 성향 4유형</p></a>
+        <a class="card" href="/personal-color/"><div class="ic" data-icon="palette">🎨</div><h3>퍼스널컬러 진단</h3><p>봄웜·여름쿨 자가진단</p></a>
+        <a class="card" href="/animal-face/"><div class="ic" data-icon="paw-print">🐾</div><h3>동물상 테스트</h3><p>강아지상·고양이상 문항형</p></a>
+        <a class="card" href="/hearing-age-test/"><div class="ic" data-icon="ear">👂</div><h3>청력 나이 테스트</h3><p>들리는 최고 주파수로 귀 나이</p></a>
+        <a class="card" href="/reaction-test/"><div class="ic" data-icon="zap">⚡</div><h3>반응속도 테스트</h3><p>색 바뀌면 클릭, 반응시간 측정</p></a>
+        <a class="card" href="/daily-fortune/"><div class="ic" data-icon="star">🔮</div><h3>오늘의 운세</h3><p>띠별 종합·애정·금전운</p></a>
+        <a class="card" href="/tarot/"><div class="ic" data-icon="spade">🃏</div><h3>타로 카드 뽑기</h3><p>메이저 아르카나 오늘의 타로</p></a>
+        <a class="card" href="/dream-interpretation/"><div class="ic" data-icon="cloud">💭</div><h3>꿈해몽</h3><p>뱀꿈·돼지꿈 키워드 풀이</p></a>
+        <a class="card" href="/saju/"><div class="ic" data-icon="scroll-text">📜</div><h3>사주팔자 만세력</h3><p>생년월일시로 사주·오행</p></a>
+        <a class="card" href="/tojeong/"><div class="ic" data-icon="scroll">📜</div><h3>토정비결 신년운세</h3><p>생년월일로 한 해 운세</p></a>
+        <a class="card" href="/zodiac-finder/"><div class="ic" data-icon="sparkles">✨</div><h3>띠·별자리 찾기</h3><p>생년월일로 띠·별자리</p></a>
+        <a class="card" href="/lunch-menu/"><div class="ic" data-icon="utensils-crossed">🍽</div><h3>오늘 뭐 먹지</h3><p>점심·저녁 메뉴 랜덤 추천</p></a>
+        <a class="card" href="/balance-game/"><div class="ic" data-icon="git-compare">⚖</div><h3>밸런스 게임</h3><p>둘 중 하나 랜덤 질문</p></a>
+        <a class="card" href="/name-compatibility/"><div class="ic" data-icon="heart">💕</div><h3>이름 궁합 테스트</h3><p>두 이름으로 궁합 점수</p></a>
+        <a class="card" href="/random-picker/"><div class="ic" data-icon="dices">🎲</div><h3>랜덤 추첨기</h3><p>이름·항목 무작위 뽑기</p></a>
+        <a class="card" href="/team-generator/"><div class="ic" data-icon="users">👥</div><h3>랜덤 팀 나누기</h3><p>이름으로 조 편성</p></a>
+        <a class="card" href="/dice-roller/"><div class="ic" data-icon="dice-6">🎲</div><h3>주사위·동전 던지기</h3><p>랜덤 주사위·동전</p></a>
+        <a class="card" href="/spinner-wheel/"><div class="ic" data-icon="pie-chart">🎡</div><h3>돌림판 추첨</h3><p>룰렛 돌려 무작위 당첨</p></a>
+        <a class="card" href="/ladder-game/"><div class="ic" data-icon="ladder">🪜</div><h3>사다리타기</h3><p>무작위 1:1 매칭 추첨</p></a>
+        <a class="card" href="/lotto-generator/"><div class="ic" data-icon="ticket">🎱</div><h3>로또 번호 생성</h3><p>1~45 번호 뽑기</p></a>
+      </div>
+
+      <div class="sec-label" id="cat-inst">악기</div>
+      <div class="grid" data-cat="inst">
+        <a class="card" href="/piano/"><div class="ic" data-icon="piano">🎹</div><h3>피아노</h3><p>키보드·터치로 치는 건반</p></a>
+        <a class="card" href="/synth/"><div class="ic" data-icon="sliders">🎛</div><h3>신디사이저</h3><p>파형·필터·ADSR로 음색 만들기</p></a>
+        <a class="card" href="/xylophone/"><div class="ic" data-icon="xylophone">🎵</div><h3>실로폰</h3><p>색색 막대를 치는 마림바</p></a>
+        <a class="card" href="/kalimba/"><div class="ic" data-icon="kalimba">🎶</div><h3>칼림바</h3><p>금속 핀을 튕기는 엄지 피아노</p></a>
+        <a class="card" href="/handpan/"><div class="ic" data-icon="handpan">🥁</div><h3>핸드팬</h3><p>원형 톤 필드를 두드리기</p></a>
+        <a class="card" href="/harp/"><div class="ic" data-icon="harp">🎵</div><h3>하프</h3><p>줄을 뜯고 글리산도</p></a>
+        <a class="card" href="/guitar/"><div class="ic" data-icon="guitar">🎸</div><h3>기타</h3><p>코드·스트럼으로 치는 지판</p></a>
+        <a class="card" href="/gayageum/"><div class="ic" data-icon="gayageum">🎶</div><h3>가야금</h3><p>국악 12현 현악기</p></a>
+        <a class="card" href="/drum-pad/"><div class="ic" data-icon="drum">🥁</div><h3>드럼 패드</h3><p>키보드·터치로 치는 드럼</p></a>
+        <a class="card" href="/launchpad/"><div class="ic" data-icon="grid-3x3">🎛</div><h3>런치패드</h3><p>패드를 치고 내 오디오 올리기</p></a>
+        <a class="card" href="/sequencer/"><div class="ic" data-icon="sequencer">🥁</div><h3>스텝 시퀀서</h3><p>격자로 비트 찍는 비트메이커</p></a>
+        <a class="card" href="/theremin/"><div class="ic" data-icon="theremin">📡</div><h3>테레민</h3><p>포인터로 연주하는 전자악기</p></a>
+        <a class="card" href="/metronome/"><div class="ic" data-icon="metronome">🎼</div><h3>메트로놈</h3><p>BPM·박자·탭템포 박자기</p></a>
+        <a class="card" href="/tuner/"><div class="ic" data-icon="tuner">🎯</div><h3>튜너</h3><p>마이크 크로마틱 조율기</p></a>
+        <a class="card" href="/recorder/"><div class="ic" data-icon="mic">🎙</div><h3>녹음기</h3><p>마이크로 녹음해 저장</p></a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div><b style="color:var(--ink-2)">도구상자</b> — 무료 온라인 도구 모음</div>
+  <div class="spacer"></div>
+  <a href="/guide/">가이드</a><a href="/about.html">소개</a><a href="/about.html#faq">자주 묻는 질문</a><a href="/about.html#contact">문의</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a>
+  <span style="font-family:var(--mono);font-size:11px">© 2026</span>
+</footer>
+
+<script src="/sidebar.js"></script>
+<script src="/theme.js"></script>
+<script src="/analytics.js" defer></script>
+<script src="/tool-search.js"></script>
+</html>

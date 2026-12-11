@@ -17,7 +17,7 @@
 
 ## 도구 목록
 
-> 카테고리·도구 순서는 `sidebar.js`·허브 `index.html`·`CLAUDE.md`와 동일하게 유지합니다(정렬 규칙은 CLAUDE.md 4번 섹션 참고).
+> 카테고리·도구 순서는 `sidebar.js`·전체 도구 `all/index.html`·`CLAUDE.md`와 동일하게 유지합니다(정렬 규칙은 CLAUDE.md 4번 섹션 참고).
 
 ### 이미지 · PDF
 - 이미지 포맷 변환 (`/image-converter/`)
@@ -40,7 +40,7 @@
 - 증명사진 규격 맞추기 (`/id-photo/`)
 - EXIF·위치정보 제거 (`/remove-exif/`)
 - 이미지 정보 보기 (`/image-info/`)
-- 유튜브 썸네일 다운로드 (`/youtube-thumbnail/`)
+- 유튜브 썸네일 다운로드 (`/youtube-thumbnail/`) — 목록 비노출(페이지만 유지)
 - HEIC → JPG 변환 (`/heic-to-jpg/`)
 - SVG → PNG 변환 (`/svg-to-png/`)
 - 이미지 ↔ Base64 (`/image-base64/`)
@@ -494,7 +494,7 @@
 
 - **순수 정적 웹사이트** — HTML / CSS / JavaScript만 사용 (빌드 도구·프레임워크 없음)
 - **호스팅** — GitHub Pages + 커스텀 도메인(`dogubox.shop`)
-- **구조** — 각 도구는 `/<슬러그>/index.html` 독립 페이지, 루트 `index.html`은 도구를 모아 보여주는 허브
+- **구조** — 각 도구는 `/<슬러그>/index.html` 독립 페이지, 루트 `index.html`은 대표 도구(검색 색인 대상)를 보여주는 홈, `/all/`은 모든 도구를 카테고리별로 모은 목록
 - 공통 스타일(`tool-page.css`)과 다크모드(`theme.css`, `theme.js`)를 모든 페이지가 공유
 
 ## 로컬 실행 방법

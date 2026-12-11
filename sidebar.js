@@ -11,6 +11,9 @@
  *   <script src="/sidebar.js"></script>
  *
  * 현재 페이지(슬러그)는 경로에서 자동 판별해 active 처리합니다.
+ *
+ * hidden: true — 페이지는 그대로 두되 목록에서 내린 도구(사이드바·/all/·작업대·도구 수에서 제외).
+ *   슬러그는 CATEGORIES에 남겨 고아 폴더가 되지 않게 한다.
  */
 (function () {
   "use strict";
@@ -37,7 +40,7 @@
       { slug: "id-photo",         name: "증명사진 규격 맞추기", icon: "id-card" },
       { slug: "remove-exif",      name: "EXIF·위치정보 제거",   icon: "map-pin-off" },
       { slug: "image-info",       name: "이미지 정보 보기",     icon: "aperture" },
-      { slug: "youtube-thumbnail", name: "유튜브 썸네일 다운로드", icon: "youtube" },
+      { slug: "youtube-thumbnail", name: "유튜브 썸네일 다운로드", icon: "youtube", hidden: true },
       { slug: "heic-to-jpg",      name: "HEIC → JPG 변환",      icon: "image-down" },
       { slug: "svg-to-png",       name: "SVG → PNG 변환",       icon: "image-plus" },
       { slug: "image-base64",     name: "이미지 ↔ Base64",      icon: "image-up" },
@@ -258,6 +261,10 @@
       { slug: "recorder",  name: "녹음기",    icon: "mic" }
     ]}
   ];
+  // 목록에 보이는 도구만(hidden 제외) — 사이드바·작업대·도구 수가 이것을 쓴다
+  var VISIBLE = CATEGORIES.map(function (c) {
+    return { label: c.label, key: c.key, tools: c.tools.filter(function (t) { return !t.hidden; }) };
+  });
 
   // ------------------------------------------------------------------
   // SVG 아이콘 세트 (Lucide v1.17.0, ISC License — https://lucide.dev)
@@ -638,11 +645,11 @@
     html += '<div class="grp"><a class="navlink' + (onGuide ? " active" : "") + '" href="/guide/">' +
             '<span class="ic">' + iconHtml("book-open") + "</span> 가이드 · 사용법</a></div>";
     // 맥락형: 도구 페이지면 그 도구의 카테고리만 펼치고, 나머지 카테고리는
-    // 홈 섹션(/#cat-<key>)으로 가는 링크 한 줄씩. 도구 페이지가 아니면 카테고리 링크만.
+    // 전체 도구 페이지 섹션(/all/#cat-<key>)으로 가는 링크 한 줄씩. 도구 페이지가 아니면 카테고리 링크만.
     var cur = null;
-    for (var i = 0; i < CATEGORIES.length && !cur; i++) {
-      for (var j = 0; j < CATEGORIES[i].tools.length; j++) {
-        if (CATEGORIES[i].tools[j].slug === active) { cur = CATEGORIES[i]; break; }
+    for (var i = 0; i < VISIBLE.length && !cur; i++) {
+      for (var j = 0; j < VISIBLE[i].tools.length; j++) {
+        if (VISIBLE[i].tools[j].slug === active) { cur = VISIBLE[i]; break; }
       }
     }
     if (cur) {
@@ -656,10 +663,10 @@
       html += "</div>";
     }
     html += '<div class="grp"><div class="kick">' + (cur ? "다른 카테고리" : "카테고리") + "</div>";
-    for (var c = 0; c < CATEGORIES.length; c++) {
-      var cat = CATEGORIES[c];
+    for (var c = 0; c < VISIBLE.length; c++) {
+      var cat = VISIBLE[c];
       if (cat === cur) continue;
-      html += '<a class="navlink catlink" data-cat="' + cat.key + '" href="/#cat-' + cat.key + '">' +
+      html += '<a class="navlink catlink" data-cat="' + cat.key + '" href="/all/#cat-' + cat.key + '">' +
               '<span class="ic"></span> ' + esc(cat.label) + '<span class="cnt">' + cat.tools.length + "</span></a>";
     }
     host.innerHTML = html + "</div>";
@@ -694,7 +701,7 @@
     try { renderFavShortcuts(); } catch (e) {}  // 허브 #fav-shortcuts 채우기
     var host = document.getElementById("sidebar");
     if (!host) return;
-    // 모바일 서랍: 홈에서 카테고리 링크를 누르면 같은 페이지 스크롤이라 서랍을 닫아 준다
+    // 모바일 서랍: /all/에서 카테고리 링크를 누르면 같은 페이지 스크롤이라 서랍을 닫아 준다
     host.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest(".catlink")) host.classList.remove("open");
     });
@@ -722,10 +729,10 @@
   // guideCount는 단일 출처 상수 — ★새 가이드 추가 시 이 숫자도 함께 갱신할 것.
   var GUIDE_COUNT = 224;
   var TOOL_COUNT = 0;
-  for (var _c = 0; _c < CATEGORIES.length; _c++) TOOL_COUNT += CATEGORIES[_c].tools.length;
+  for (var _c = 0; _c < VISIBLE.length; _c++) TOOL_COUNT += VISIBLE[_c].tools.length;
   try {
     window.DGB_TOOLS = {
-      categories: CATEGORIES, iconHtml: iconHtml,
+      categories: VISIBLE, iconHtml: iconHtml,
       toolCount: TOOL_COUNT, catCount: CATEGORIES.length, guideCount: GUIDE_COUNT
     };
   } catch (e) {}
