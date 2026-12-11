@@ -402,7 +402,7 @@ toolbox/
 - `<meta charset>`, `<meta viewport>` — 모바일 반응형
 - 고유 `<title>` 과 `<meta name="description">` (도구별로 다르게, SEO용)
 - **Google AdSense 스크립트** (`adsbygoogle.js?client=ca-pub-6448118773813567`) — 제거 금지
-- 폰트: Google Fonts(`Bricolage Grotesque`, `JetBrains Mono`) + Pretendard CDN
+- 폰트: Google Fonts(`Bricolage Grotesque`, `JetBrains Mono`) + Pretendard CDN — **가변 다이내믹 서브셋** `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css`(SRI `sha384-2nNKoOPa…`). 글꼴 이름은 `Pretendard Variable`이라 font-family는 `'Pretendard Variable','Pretendard',…` 순서로 씀(tool-page.css `--kr` 등)
 - 그 도구에 필요한 외부 라이브러리만 추가 (예: `qr-code`는 qrcode-generator, PDF 도구는 pdf-lib 등). 불필요한 라이브러리는 넣지 않음
 - **스타일**: 두 가지 패턴이 공존합니다 —
   - (최신) 외부 `<link rel="stylesheet" href="/tool-page.css">` 참조 (예: `clean-text`, `word-counter`)
@@ -483,7 +483,7 @@ toolbox/
 | **IndexNow (Bing·네이버)** | 키 파일 `/02a6550d208a4969b895c0335b97356b.txt` 배포(2026-07-03), 전체 452 URL 제출 | 새 도구·가이드 추가 시 해당 URL을 api.indexnow.org에 재제출(선택). 키 파일 삭제 금지 |
 | 네이버 서치어드바이저 | 등록 완료 — 소유 확인(홈 head 메타) + sitemap 제출 + 홈·가이드 허브 수집 요청. 2026-11-21: `rss.xml`(색인 대상 120개) 생성·배포 | 서치어드바이저 "요청 → RSS 제출"에 `https://dogubox.shop/rss.xml` 제출(수동). 며칠 뒤 "검증 → 사이트 최적화" 리포트 확인 |
 | 다음 웹마스터 도구 | 다음 웹마스터 도구 — robots.txt PIN 인증. 2026-11-21: `robots.txt` 맨 끝에 `#DaumWebMasterTool:…` 인증 줄 추가(사장님 허락, 다른 줄 변경 없음) | 웹마스터 도구에서 인증 확인. 인증 줄 삭제 금지 |
-| 본문 글꼴(Pretendard) | **해결(2026-10-03)** — Pretendard CSS `<link>`의 SRI 해시가 실제 파일과 달라 전 페이지에서 차단되던 것을 올바른 해시(`sha384-ei/b2Mz3F…`)로 교체(전 453개 페이지 — `privacy.html`은 사용자 확인 후 같은 날 교체, 헤드리스 크롬에서 글꼴 로드 확인) | 새 페이지를 만들 때는 기존 페이지의 Pretendard `<link>`를 그대로 복사할 것 |
+| 본문 글꼴(Pretendard) | **가변 다이내믹 서브셋으로 전환(2026-12-11)** — 정적 5웨이트(`static/pretendard.min.css`, 페이지당 woff2 약 3.9MB)를 `variable/pretendardvariable-dynamic-subset.css`(SRI `sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0`, jsDelivr 자동 .min.css가 아닌 원본 파일)로 교체 — 페이지에 쓰인 글자의 unicode-range 조각만 받아 측정값 0.36~0.61MB. 글꼴 이름이 `Pretendard Variable`이므로 CSS·캔버스 font 스택은 `"Pretendard Variable", Pretendard`로 시작. 헤드리스 크롬에서 4개 페이지 로드·SRI 오류 없음 확인. ★`privacy.html`만 사장님 확인 전이라 기존 정적 링크(`sha384-ei/b2Mz3F…`) 유지. (2026-10-03: 정적 링크 SRI 해시 오류로 전 페이지 글꼴이 차단되던 것 수정한 이력 있음 — 해시가 틀리면 전 페이지 글꼴이 막힘) | 새 페이지는 기존 페이지의 Pretendard `<link>`(가변 서브셋)를 그대로 복사할 것. privacy.html 전환은 사장님 확인 후 |
 | GA4 | 활성화됨 — 측정 ID `G-EQH5P4E001`, `/analytics.js` 한 곳에서 관리 | 데이터 1주 쌓이면 인기 콘텐츠 기반으로 다음 방향 결정 |
 
 ## 10. 향후 작업 (보류 중)

@@ -100,7 +100,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0" crossorigin="anonymous">
 <!-- pdf-lib 1.17.1 (MIT) — PDF 편집. pdf-merge와 동일한 검증된 SRI 재사용. -->
 <!-- pdf-lib 1.17.1 (MIT) — 초기 로딩 최적화를 위해 워터마크 실행 시 동적 주입(ensurePDFLib: src·실측 SHA-384 SRI·crossorigin 동일 유지). -->
 <link rel="stylesheet" href="/tool-page.css">
@@ -246,13 +246,13 @@ input[type=color].wm-color{width:34px;height:34px;border:1px solid var(--line-2)
 
   function makeTextPng(){
     var text=$('wmText').value||' ', color=$('wmColor').value, fs=parseInt($('wmSize').value,10), ang=parseInt($('wmAngle').value,10)*Math.PI/180;
-    var t=document.createElement('canvas').getContext('2d'); t.font='700 '+fs+'px Pretendard, sans-serif';
+    var t=document.createElement('canvas').getContext('2d'); t.font='700 '+fs+'px "Pretendard Variable", Pretendard, sans-serif';
     var tw=Math.max(10,t.measureText(text).width), th=fs*1.3, pad=10;
     var bw=Math.ceil(Math.abs(tw*Math.cos(ang))+Math.abs(th*Math.sin(ang)))+pad*2;
     var bh=Math.ceil(Math.abs(tw*Math.sin(ang))+Math.abs(th*Math.cos(ang)))+pad*2;
     var cv=document.createElement('canvas'); cv.width=bw; cv.height=bh; var c=cv.getContext('2d');
     c.translate(bw/2,bh/2); c.rotate(ang);
-    c.font='700 '+fs+'px Pretendard, sans-serif'; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle';
+    c.font='700 '+fs+'px "Pretendard Variable", Pretendard, sans-serif'; c.fillStyle=color; c.textAlign='center'; c.textBaseline='middle';
     c.fillText(text,0,0);
     return cv.toDataURL('image/png');
   }

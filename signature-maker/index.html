@@ -120,7 +120,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0" crossorigin="anonymous">
 <link rel="stylesheet" href="/tool-page.css">
 <link rel="stylesheet" href="/theme.css">
 <script id="theme-init">/* FOUC 방지: 저장된 테마를 본문 렌더 전에 선적용 */(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script>
@@ -461,7 +461,7 @@ canvas.sig-pad{display:block;width:100%;height:240px;touch-action:none;cursor:cr
     sx.beginPath(); sx.arc(c,c,R,0,Math.PI*2); sx.stroke();
     if(!chars.length) return;
     sx.textAlign='center'; sx.textBaseline='middle';
-    var ff="'Pretendard',system-ui,sans-serif";
+    var ff="'Pretendard Variable','Pretendard',system-ui,sans-serif";
     function put(ch,x,y,size){ sx.font='700 '+size+"px "+ff; sx.fillText(ch,x,y); }
     var n=chars.length, q=R*0.5;
     if(n===1){ put(chars[0],c,c,R*1.05); }
