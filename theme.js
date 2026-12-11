@@ -60,7 +60,6 @@
 
     const isDark = theme === 'dark';
     toggle.textContent = isDark ? '☀️' : '🌙';
-    toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
     toggle.title = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
   }

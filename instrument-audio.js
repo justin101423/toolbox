@@ -34,8 +34,9 @@
       s.src = TONE_SRC;
       s.integrity = TONE_SRI;
       s.crossOrigin = 'anonymous';
-      s.onload = function () { if (typeof Tone !== 'undefined') resolve(true); else reject(new Error('undef')); };
-      s.onerror = function () { reject(new Error('load')); };
+      function fail(msg) { tonePromise = null; s.remove(); reject(new Error(msg)); }
+      s.onload = function () { if (typeof Tone !== 'undefined') resolve(true); else fail('undef'); };
+      s.onerror = function () { fail('load'); };
       (document.head || document.documentElement).appendChild(s);
     });
     return tonePromise;

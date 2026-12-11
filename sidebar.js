@@ -630,6 +630,7 @@
   function render() {
     var host = document.getElementById("sidebar");
     if (!host) return;
+    host.setAttribute("aria-label", "도구 목록");
     var active = currentSlug();
     var html = favGroupHtml(active);   // 최상단 즐겨찾기 그룹(없으면 "")
     // 가이드(블로그) 링크 — 도구가 아니라 별도 섹션. /guide/ 하위 어디서든 active.

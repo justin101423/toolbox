@@ -443,11 +443,13 @@
     var target = paneFromPoint(e.clientX, e.clientY);
     setDropTarget(target && target !== dragSrc ? target : null);
   }
-  function onDragUp() {
+  function onDragUp(e) {
     window.removeEventListener("pointermove", onDragMove);
+    window.removeEventListener("pointerup", onDragUp);
+    window.removeEventListener("pointercancel", onDragUp);
     // 옮기기 = 두 칸의 "시각 위치"를 맞바꿈(order 만 변경 → iframe 보존 → 입력 유지).
-    // 대상이 비었으면 빈 칸이 출발 위치로 와 사실상 "이동"이 된다.
-    if (dropTarget && dropTarget !== dragSrc) movePane(dragSrc, dropTarget);
+    // 대상이 비었으면 빈 칸이 출발 위치로 와 사실상 "이동"이 된다. 취소(pointercancel)면 정리만.
+    if (e.type !== "pointercancel" && dropTarget && dropTarget !== dragSrc) movePane(dragSrc, dropTarget);
     setDropTarget(null);
     if (dragGhost) { dragGhost.remove(); dragGhost = null; }
     if (dragSrc) dragSrc.classList.remove("wb-drag-source");
@@ -468,7 +470,8 @@
     pane.classList.add("wb-drag-source");
     moveGhost(e.clientX, e.clientY);
     window.addEventListener("pointermove", onDragMove);
-    window.addEventListener("pointerup", onDragUp, { once: true });
+    window.addEventListener("pointerup", onDragUp);
+    window.addEventListener("pointercancel", onDragUp);
     if (e.cancelable) e.preventDefault();
   }
 
@@ -524,6 +527,7 @@
     });
   }
 
+  var returnFocus = null;   // 열기 직전 포커스 — 닫을 때 되돌린다(aria-modal 대화상자)
   function open() {
     if (!overlay) build();
     if (!vorder.length) {
@@ -541,12 +545,17 @@
     updateChrome();
     overlay.classList.add("open");
     document.documentElement.classList.add("wb-lock");
+    returnFocus = document.activeElement;
+    overlay.querySelector(".wb-close").focus();
   }
   function close() {
     if (!overlay) return;
     closePicker();
     overlay.classList.remove("open");
     document.documentElement.classList.remove("wb-lock");
+    var to = returnFocus && document.contains(returnFocus) ? returnFocus : document.getElementById("workbenchToggle");
+    if (to) to.focus();
+    returnFocus = null;
   }
 
   // ── 상단바 "작업대" 버튼과 연결 ────────────────────────────────────────
